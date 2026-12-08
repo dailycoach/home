@@ -63,7 +63,7 @@
           <span class="nduck-v2-dialog__brand">✦ <strong>NALDUCK</strong> <small>SELF FAN CLUB</small></span>
           <span class="nduck-v2-dialog__orbit" aria-hidden="true"></span>
           <span class="nduck-v2-dialog__smallstar" aria-hidden="true">✦</span>
-          <img src="${MASCOT}" alt="" width="969" height="1060" decoding="async" fetchpriority="high">
+          <img src="/nal/assets/images/nalduck/ssumnyangi-bengal.webp" alt="썸냥이 테스트의 직진 대장 벵갈 고양이" width="512" height="512" decoding="async" fetchpriority="high">
           <span class="nduck-v2-dialog__sticker" aria-hidden="true">MY FAV<br>IS ME! ♡</span>
           <span class="nduck-v2-dialog__serial" aria-hidden="true">ME / 001<br>THE ORIGINAL</span>
         </div>
