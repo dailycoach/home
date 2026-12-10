@@ -228,7 +228,7 @@
             <li><a href="/nal/note/">콘텐츠</a></li><li><a href="/nal/host/">진행자</a></li><li><a href="/nal/my/">MY NAL</a></li>
           </ul></div>
           <div><h2>운영 안내</h2><ul class="nal-footer__links">
-            <li><a href="/nal/notice/">공지사항</a></li><li><a href="/nal/faq/">FAQ</a></li><li><a href="/nal/partnership/">입점·제휴 문의</a></li>
+            <li><a href="/nal/research/">연구개발·윤리</a></li><li><a href="/nal/notice/">공지사항</a></li><li><a href="/nal/faq/">FAQ</a></li><li><a href="/nal/partnership/">입점·제휴 문의</a></li>
             <li><a href="/nal/policy/terms/">이용약관</a></li><li><a href="/nal/policy/privacy/">개인정보처리방침</a></li>
             <li><a href="/nal/policy/cancellation/">취소·환불</a></li><li><a href="/nal/policy/shipping/">배송·교환</a></li>
           </ul></div>
@@ -1099,6 +1099,8 @@
 
   function renderInfo() {
     const sectionName = body.dataset.section;
+    // The research declaration is a static, versioned document; do not replace it with runtime catalog data.
+    if (sectionName === "research") return;
     const inquiry = safeUrl(state.site?.externalLinks?.inquiry);
     const info = {
       notice: ["NAL NOTICE", "공지사항", "현재 공개된 운영 공지가 없습니다.", "확인된 일정과 운영 변경만 이곳에 게시합니다."],
