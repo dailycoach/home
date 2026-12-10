@@ -92,6 +92,7 @@ const pages = [
 ];
 
 const infoPages = [
+  ['/nal/research/', 'research', '연구개발과 윤리', 'NAL RESEARCH', '인간의 코칭 경험과 AI의 분석 역량을 결합하는 NAL의 연구개발 철학, 근거 분류, 연구윤리와 검증 현황을 공개합니다.', false],
   ['/nal/notice/', 'notice', '공지사항', 'NAL NOTICE', '운영 공지는 확인된 내용만 게시합니다.', false],
   ['/nal/faq/', 'faq', '자주 묻는 질문', 'NAL FAQ', '신청·참여·도구 구매 전에 필요한 기준을 확인하세요.', false],
   ['/nal/partnership/', 'partnership', '입점·제휴 문의', 'NAL PARTNERSHIP', 'NAL의 큐레이션 기준에 맞는 프로그램·도구·콘텐츠 협업을 검토합니다.', false],
@@ -339,7 +340,7 @@ function fallbackExtras(page) {
 }
 
 function html(page) {
-  const body = nadaumSnapshot(page) ?? `${pageIntro(page)}\n${fallbackExtras(page)}`;
+  const body = page.route === '/nal/research/' ? "<section class=\"nal-page-hero\"><div class=\"nal-container nal-container--narrow\"><p class=\"nal-eyebrow\">NAL RESEARCH / HUMAN × AI CO-DEVELOPMENT</p><h1>사람을 이해하는 일에,<br>기술을 더하다.</h1><p>AI-NATIVE · HUMAN-CENTERED · ETHICS-FIRST</p><p>NAL은 인간의 코칭 경험과 인공지능의 분석 역량을 결합해 자기이해 도구를 연구합니다. 더 깊은 이해를 위해 기술을 활용하고, 더 정직한 연구를 위해 그 과정을 공개합니다.</p></div></section>\n<section class=\"nal-section\"><div class=\"nal-container nal-container--narrow nal-prose\"><h2>01 / 인간과 AI의 역할</h2><p>인간 연구자는 개발 철학, 코칭 경험, 연구 방향과 윤리적 판단을 책임집니다. AI는 문헌 구조화, 문항 설계, 개념·편향 검토, 가상 응답 실험과 결과 해석 논리의 개선을 지원합니다. 최종 판단과 개발 책임은 인간에게 있습니다. NAL은 자체 개발 도구마다 실제 AI 참여 범위와 검증 현황을 구분해 공개하는 것을 원칙으로 합니다. 제휴·외부 개발 제품을 일괄적으로 AI 공동개발 제품이라고 표시하지 않습니다.</p><h2>02 / 연구윤리 일곱 가지</h2><ol><li><strong>투명성</strong> — AI의 개발 참여 범위와 한계를 공개합니다.</li><li><strong>책임성</strong> — 인간 연구책임자가 최종 판단을 내립니다.</li><li><strong>추적성</strong> — 개발 근거와 버전별 변경 이력을 관리합니다.</li><li><strong>진실성</strong> — 실제 참여자 자료와 AI 생성·모의 자료를 구분합니다.</li><li><strong>공정성</strong> — 연령, 성별, 종교, 생활환경에 따른 편향 위험을 검토합니다.</li><li><strong>개인정보 보호</strong> — 필요한 데이터만 수집하고 실제 처리 방식과 외부 AI 활용 여부를 제품별로 안내합니다.</li><li><strong>자기결정권</strong> — 점수와 유형으로 사람의 가치나 가능성을 단정하지 않습니다.</li></ol><h2>03 / 연구 근거를 구분합니다</h2><p>아래 E1–E5는 NAL의 자체 근거 분류이며 학술기관의 인증이나 검증 등급이 아닙니다. 각 범주의 자료가 확보된 경우에만 해당 근거를 공개합니다.</p><dl><dt><strong>E1 · 이론적 근거</strong></dt><dd>학술 문헌과 이론적 참조. 새로운 도구 자체의 타당도 입증과는 다릅니다.</dd><dt><strong>E2 · AI 분석 근거</strong></dt><dd>AI 문항 분석, 비판적 검토와 수정 제안. 독립된 인간 전문가의 평가가 아닙니다.</dd><dt><strong>E3 · 계산·모의 실험 근거</strong></dt><dd>가상 응답과 채점·해석 로직의 시험. 실제 사람의 심리측정 결과가 아닙니다.</dd><dt><strong>E4 · 인간 대상 실증 근거</strong></dt><dd>동의한 실제 참여자의 응답, 인지면접, 파일럿 및 통계 연구.</dd><dt><strong>E5 · 독립 검증 근거</strong></dt><dd>독립적인 전문가 검증 또는 재현 연구.</dd></dl><h2>04 / 연구 프로젝트 — NAL SELF-MAP 7</h2><p>김철웅 코치와 생성형 AI가 함께 개발하는 만 19–39세 청년 기질·성격 자기이해 도구입니다. 7개 차원과 112개 문항, 28개 후보 하위영역을 연구합니다. 기존 TCI 이론을 참고하지만 정식 TCI 검사와는 다른 독자 개발 도구입니다.</p><p><strong>확인된 연구 현황:</strong> 이론·문헌 정리(E1), AI 문항 예비 분석(E2) 자료가 있습니다. 실제 전문가 평가, 인간 대상 실증 연구, 신뢰도·타당도 및 규준은 확인된 최신 연구 기록에서 미확립 상태입니다. 가상 응답을 실제 응답으로 제시하지 않습니다.</p><p>결과는 자기이해와 코칭을 위한 탐색 자료이며 임상 진단, 표준화 심리검사, 치료 또는 선발 판단을 대신하지 않습니다.</p><h2>05 / AI 개발과 개인정보 처리는 다릅니다</h2><p>AI 공동개발 표시는 이용자의 응답이 자동으로 외부 AI에 전달된다는 뜻이 아닙니다. 실제 데이터의 수집 항목, 처리 주체, 외부 제공·AI 처리 여부, 보관 기간과 이용자 권리는 해당 서비스의 개인정보 안내에 따라 별도로 공개해야 합니다. 미확인 처리 방식은 보장하거나 단정하지 않습니다.</p><p><a href=\"/nal/policy/privacy/\">개인정보 안내 확인</a></p><p><small>연구개발 원칙 제정: 2026.12.10 · DAILYCOACHING × NAL</small></p><p><a class=\"nal-text-link\" href=\"/nal/\">NAL로 돌아가기 →</a></p></div></section>" : (nadaumSnapshot(page) ?? `${pageIntro(page)}\n${fallbackExtras(page)}`);
   const robots = page.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large';
   const socialImage = absoluteUrl(page.ogImage);
   const socialImageAlt = page.ogImageAlt || 'NAL 커뮤니티·원데이클래스·감정도구 플랫폼';
@@ -391,6 +392,7 @@ function html(page) {
   <main id="main-content" data-page-root tabindex="-1">
 ${body}
   </main>
+  ${page.route === '/nal/' ? "<aside class=\"nal-section\" aria-labelledby=\"nal-research-heading\"><div class=\"nal-container\"><div class=\"nal-container--narrow\"><p class=\"nal-eyebrow\">NAL RESEARCH / HUMAN × AI</p><h2 id=\"nal-research-heading\">사람을 이해하는 일에,<br>기술을 더하다.</h2><p>인간의 경험과 AI의 가능성으로 새로운 자기이해 도구를 연구합니다. 그 과정과 근거, 그리고 한계까지 투명하게 공개합니다.</p><p><a class=\"nal-text-link\" href=\"/nal/research/\">NAL 연구개발과 윤리 보기 →</a></p></div></div></aside>" : ''}
   <div data-mobile-cta></div>
   <div data-site-footer></div>
   <div class="nal-toast" data-toast role="status" aria-live="polite" aria-atomic="true"></div>
