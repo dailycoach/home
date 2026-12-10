@@ -24,7 +24,7 @@ const [{ programs }, { products }, { hosts }, { content }] = await Promise.all([
 ]);
 const nadaum = programs.find((item) => item.id === 'nadaum-self-management' && item.published === true);
 const nadaumRoute = '/nal/class/nadaum-self-management/';
-const nadaumOgImage = '/nal/assets/images/nadaum/nal_nadaum_og.png';
+const nadaumOgImage = '/nal/assets/images/nadaum/nal_nadaum_2027_og.png';
 const nadaumViews = new Map([['/nal/', 'home'], ['/nal/class/', 'feature'], [nadaumRoute, 'detail']]);
 let nadaumRenderer;
 if (nadaum && (!requestedRoutes || [...requestedRoutes].some((route) => nadaumViews.has(route)))) {
@@ -40,7 +40,7 @@ const pages = [
   {
     route: '/nal/', attrs: 'data-page="home"',
     title: '나다움으로 자기경영하기 | NAL · 날빛',
-    description: '나답게 살겠다는 말, 이제 행동으로. 19–39세 청년을 위한 나다움 자기경영 클래스. 2026년 12월 시작, 월 2회 클래스와 2회 나눔 모임. 모든 회차 1회 10,000원, 단계별 12회 총 120,000원.',
+    description: '나답게 살겠다는 말, 이제 행동으로. 19–39세 청년을 위한 나다움 자기경영 클래스. 2027년 1월 3일(일) 시작, 월 2회 클래스와 2회 나눔 모임. 모든 회차 1회 10,000원, 단계별 12회 총 120,000원.',
     label: 'NAL CLASS', heading: '나답게 살겠다는 말,\n이제 행동으로.',
     copy: '배우고, 선택하고, 실행한 경험으로 나를 알아가는 1년.', schemaType: 'WebSite',
     ogTitle: '나답게 살겠다는 말, 이제 행동으로. | NAL',
@@ -185,12 +185,12 @@ for (const page of pages) {
   page.nadaumView = nadaumViews.get(page.route);
   page.ogImage = nadaum.ogImage || nadaumOgImage;
   page.ogImageMobile = null;
-  page.ogImageAlt = '나다움으로 자기경영하기 — 나답게 살겠다는 말, 이제 행동으로. 12월 시작, 기독교적 관점의 청년 클래스';
+  page.ogImageAlt = '나다움으로 자기경영하기 — 나답게 살겠다는 말, 이제 행동으로. 1월 3일 시작, 기독교적 관점의 청년 클래스';
   page.ogImageWidth = 1200;
   page.ogImageHeight = 630;
   if (page.route === nadaumRoute) {
     page.title = `${nadaum.title} | NAL 청년 자기경영 멤버십`;
-    page.description = '19–39세 청년을 위한 단계별 자기경영 클래스. 깨달음·행동 선언과 실행·결과 자가평가. 2026년 12월 시작, 월 4회·회당 2시간. 모든 회차 1회 10,000원, 3개월·12회 단계 총 120,000원.';
+    page.description = '19–39세 청년을 위한 단계별 자기경영 클래스. 깨달음·행동 선언과 실행·결과 자가평가. 2027년 1월 3일(일) 시작, 월 4회·회당 2시간. 모든 회차 1회 10,000원, 3개월·12회 단계 총 120,000원.';
     page.schemaType = 'Course';
   }
 }
@@ -384,7 +384,7 @@ function html(page) {
   <script src="/nal/assets/js/product-routes.js?v=nal-positive-writing-v2-20261011" defer></script>
   <script src="/nal/assets/js/store.js?v=awareness-ladder-1" defer></script>
   <script src="/nal/assets/js/backend.js" defer></script>
-  ${page.launch ? '<script src="/nal/assets/js/launch.js?v=awareness-ladder-1" defer></script>\n  ' : ''}${page.nadaumView ? '<script src="/nal/assets/js/nadaum.js?v=nadaum-20261110" defer></script>\n  ' : ''}<script src="/nal/assets/js/app.js?v=nal-coach-training-20261110" defer></script>
+  ${page.launch ? '<script src="/nal/assets/js/launch.js?v=awareness-ladder-1" defer></script>\n  ' : ''}${page.nadaumView ? '<script src="/nal/assets/js/nadaum.js?v=20270103" defer></script>\n  ' : ''}<script src="/nal/assets/js/app.js?v=nal-coach-training-20261110" defer></script>
 </head>
 <body ${page.attrs}>
   <a class="nal-skip-link" href="#main-content">본문으로 바로가기</a>

@@ -1418,7 +1418,7 @@
       "coverImageAlt": "푸른 길 위를 걷는 청년.",
       "heroImage": "/nal/assets/images/nadaum/nal_nadaum_hero_desktop.webp",
       "heroImageMobile": "/nal/assets/images/nadaum/nal_nadaum_hero_mobile.webp",
-      "ogImage": "/nal/assets/images/nadaum/nal_nadaum_og.png",
+      "ogImage": "/nal/assets/images/nadaum/nal_nadaum_2027_og.png",
       "gallery": [
         "/nal/assets/images/nadaum/nal_nadaum_action.webp",
         "/nal/assets/images/nadaum/nal_nadaum_gather.webp"
@@ -1428,11 +1428,11 @@
       "location": "시메진 카페",
       "address": null,
       "onlineUrl": null,
-      "startDate": null,
+      "startDate": "2027-01-03",
       "endDate": null,
       "startTime": "10:00",
       "endTime": "12:00",
-      "periodDisplay": "2026.12–2027.11",
+      "periodDisplay": "2027.01–2027.12",
       "scheduleDisplay": "일요일 오전 10–12시 · 월 4회 · 시메진 카페",
       "duration": "회당 2시간",
       "frequency": "월 4회 · 클래스 → 실기·나눔 → 클래스 → 실기·나눔",
@@ -1476,10 +1476,10 @@
       "featuredOrder": -10,
       "published": true,
       "createdAt": "2026-11-10",
-      "updatedAt": "2026-11-19",
+      "updatedAt": "2026-12-10",
       "curriculum": [
         {
-          "month": "2026.12",
+          "month": "2027.01",
           "title": "내 인생인데, 왜 남의 기준으로 선택할까?",
           "phaseId": "criteria",
           "detail": "“나는 원래 이런 사람”이라는 말은 어디서 왔을까? · 한 번의 결과를 읽고 다음 판단을 고치는 법",
@@ -1515,7 +1515,7 @@
           }
         },
         {
-          "month": "2027.01",
+          "month": "2027.02",
           "title": "계획은 많은데, 왜 중요한 일은 늘 밀릴까?",
           "phaseId": "criteria",
           "detail": "남들이 좋다는 목표와 내가 선택한 목표 · 선택한 목표에 시간·돈·도움을 쓰는 법",
@@ -1551,7 +1551,7 @@
           }
         },
         {
-          "month": "2027.02",
+          "month": "2027.03",
           "title": "가족의 기대 앞에서 내 선택을 말하는 법",
           "phaseId": "criteria",
           "detail": "내 결정에는 누구의 승인이 필요한가? · 독립적인 선택에 따르는 비용과 책임",
@@ -1587,7 +1587,7 @@
           }
         },
         {
-          "month": "2027.03",
+          "month": "2027.04",
           "title": "머릿속 진로를 현실에서 시험하는 법",
           "phaseId": "experience",
           "detail": "상상한 적성과 실제로 해본 일은 어떻게 다른가? · 큰 결정을 앞두고 경험을 설계하는 법",
@@ -1623,7 +1623,7 @@
           }
         },
         {
-          "month": "2027.04",
+          "month": "2027.05",
           "title": "잘하려다 못 끝내는 일, 완성하고 평가받는 법",
           "phaseId": "experience",
           "detail": "“제대로 못하면 하지 않는다”는 선택의 대가 · 평가받고 고치는 능력",
@@ -1659,7 +1659,7 @@
           }
         },
         {
-          "month": "2027.05",
+          "month": "2027.06",
           "title": "맞춰주기와 싸우기 사이, 내 뜻을 말하는 법",
           "phaseId": "experience",
           "detail": "내가 기대한 사람과 실제 상대 · 요청을 말하고 약속을 행동으로 지키는 법",
@@ -1695,7 +1695,7 @@
           }
         },
         {
-          "month": "2027.06",
+          "month": "2027.07",
           "title": "하고 싶은 일에는 왜 돈과 시간이 없을까?",
           "phaseId": "resources",
           "detail": "부러운 삶과 내가 원하는 삶 · 시간·돈·주의의 우선순위를 다시 정하는 법",
@@ -1731,7 +1731,7 @@
           }
         },
         {
-          "month": "2027.07",
+          "month": "2027.08",
           "title": "버틸까, 멈출까? 내 선택에 근거를 세운다",
           "phaseId": "resources",
           "detail": "“여기까지 했는데”라는 마음은 무엇을 붙잡고 있을까? · 계속·수정·종료를 책임 있게 결정하는 법",
@@ -1767,7 +1767,7 @@
           }
         },
         {
-          "month": "2027.08",
+          "month": "2027.09",
           "title": "내 강점을 실제 기회로 연결하는 법",
           "phaseId": "resources",
           "detail": "경험에서 확인한 강점은 누구에게 필요한가? · 상대가 선택할 수 있는 제안을 만드는 법",
@@ -1803,7 +1803,7 @@
           }
         },
         {
-          "month": "2027.09",
+          "month": "2027.10",
           "title": "일 잘하는 사람도 협업에서 막히는 이유",
           "phaseId": "contribution",
           "detail": "왜 나는 늘 수습하거나 물러나는 역할을 맡을까? · 권한·책임·기대를 협의하는 리더십",
@@ -1839,7 +1839,7 @@
           }
         },
         {
-          "month": "2027.10",
+          "month": "2027.11",
           "title": "내 일은 누구에게 필요한가?",
           "phaseId": "contribution",
           "detail": "인정받고 싶은 마음과 기여하고 싶은 마음 · 소명을 실제 기여로 이어가는 법",
@@ -1875,7 +1875,7 @@
           }
         },
         {
-          "month": "2027.11",
+          "month": "2027.12",
           "title": "내가 해온 선택으로 다음 삶을 설계한다",
           "phaseId": "contribution",
           "detail": "성공한 나와 실패한 나를 함께 설명하기 · 이어갈 것·마무리할 것·시작할 것을 결정하는 법",
@@ -1918,18 +1918,18 @@
         {
           "id": "criteria",
           "title": "내 선택의 기준을 알아본다",
-          "period": "2026.12–2027.02",
+          "period": "2027.01–2027.03",
           "question": "나는 누구의 기대와 기준으로 선택해 왔는가?",
           "description": "익숙한 자기 설명을 살피고, 내가 선택할 것과 책임질 것을 구체화합니다.",
           "enrollmentTitle": "내 선택의 기준 찾기",
           "forWhom": "남의 기대에 맞추느라 내 선택을 미뤄왔다면.",
           "outcome": "미뤄 온 선택 하나를 행동으로 옮기고, 실제 경험에서 나의 기준을 확인합니다.",
           "topics": [
-            "12월 · 반복되는 선택",
-            "1월 · 목표와 자원",
-            "2월 · 가족의 기대와 내 결정"
+            "1월 · 반복되는 선택",
+            "2월 · 목표와 자원",
+            "3월 · 가족의 기대와 내 결정"
           ],
-          "startLabel": "12월 시작",
+          "startLabel": "1월 3일 시작",
           "price": 120000,
           "months": 3,
           "sessionCount": 12,
@@ -1941,18 +1941,18 @@
         {
           "id": "experience",
           "title": "현실에서 나를 알아본다",
-          "period": "2027.03–2027.05",
+          "period": "2027.04–2027.06",
           "question": "실제로 해보고, 보여주고, 대화하면 무엇이 달라지는가?",
           "description": "진로와 일, 관계에서 예상과 실제의 차이를 확인하며 자신에 대한 이해를 고칩니다.",
           "enrollmentTitle": "생각을 현실에서 시험하기",
           "forWhom": "진로·일·관계에서 결정을 미루고 있다면.",
           "outcome": "진로 경험·결과물 제출·대화 중 자신의 과제를 실행하고, 실제 반응에서 다음 선택을 정합니다.",
           "topics": [
-            "3월 · 진로를 실제로 경험하기",
-            "4월 · 완성하고 평가받기",
-            "5월 · 내 뜻을 말하기"
+            "4월 · 진로를 실제로 경험하기",
+            "5월 · 완성하고 평가받기",
+            "6월 · 내 뜻을 말하기"
           ],
-          "startLabel": "3월 시작",
+          "startLabel": "4월 시작",
           "price": 120000,
           "months": 3,
           "sessionCount": 12,
@@ -1964,18 +1964,18 @@
         {
           "id": "resources",
           "title": "가능성에 자원을 쓴다",
-          "period": "2027.06–2027.08",
+          "period": "2027.07–2027.09",
           "question": "무엇에 돈과 시간을 쓰고, 무엇을 계속하거나 멈출 것인가?",
           "description": "경험을 근거로 자원을 배분하고, 확인한 강점을 실제 제안과 기회로 연결합니다.",
           "enrollmentTitle": "시간과 돈을 내 가능성에 쓰기",
           "forWhom": "하고 싶은 일에 쓸 시간과 돈이 늘 부족하다면.",
           "outcome": "자원 배분·현재 일의 결정·강점을 담은 제안 중 하나를 실행하고, 바뀐 선택의 결과를 평가합니다.",
           "topics": [
-            "6월 · 시간과 돈의 우선순위",
-            "7월 · 계속·수정·종료의 결정",
-            "8월 · 강점을 기회로 연결하기"
+            "7월 · 시간과 돈의 우선순위",
+            "8월 · 계속·수정·종료의 결정",
+            "9월 · 강점을 기회로 연결하기"
           ],
-          "startLabel": "6월 시작",
+          "startLabel": "7월 시작",
           "price": 120000,
           "months": 3,
           "sessionCount": 12,
@@ -1987,18 +1987,18 @@
         {
           "id": "contribution",
           "title": "함께 기여하고 다음 방향을 정한다",
-          "period": "2027.09–2027.11",
+          "period": "2027.10–2027.12",
           "question": "나는 어떤 역할로 함께 일하고, 어떤 삶을 이어갈 것인가?",
           "description": "공동의 결과에 책임지고 자신의 기여 방식과 다음 선택의 기준을 구체화합니다.",
           "enrollmentTitle": "함께 일하고 다음 방향 세우기",
           "forWhom": "협업에서 같은 역할과 어려움을 반복한다면.",
           "outcome": "공동의 일에서 자신의 역할을 실행하고, 실제 기여와 한계를 근거로 다음 방향을 정합니다.",
           "topics": [
-            "9월 · 함께 결과를 만드는 협업",
-            "10월 · 필요한 기여와 소명",
-            "11월 · 다음 삶의 방향"
+            "10월 · 함께 결과를 만드는 협업",
+            "11월 · 필요한 기여와 소명",
+            "12월 · 다음 삶의 방향"
           ],
-          "startLabel": "9월 시작",
+          "startLabel": "10월 시작",
           "price": 120000,
           "months": 3,
           "sessionCount": 12,
