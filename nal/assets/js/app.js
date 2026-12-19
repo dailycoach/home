@@ -854,6 +854,24 @@
       ${programs.length ? section({ label: "RELATED PROGRAM", title: "이 콘텐츠와 연결된 프로그램", content: `<div class="card-grid">${programs.map(programCard).join("")}</div>` }) : ""}`;
   }
 
+  function describeCatalogItem(data, item, offerUrl) {
+    if (item.stockStatus === "available" && item.price === 0 && item.fileFormat === "PDF") {
+      data["@type"] = "Book";
+      data.bookFormat = "https://schema.org/EBook";
+      data.isAccessibleForFree = true;
+      data.inLanguage = "ko-KR";
+      if (Number.isInteger(item.pageCount) && item.pageCount > 0) data.numberOfPages = item.pageCount;
+      if (item.author) data.author = item.author;
+    } else if (offerUrl && Number.isFinite(item.price) && item.price > 0 && ["available", "inStock"].includes(item.stockStatus)) {
+      data["@type"] = "Product";
+      data.sku = item.id;
+      data.brand = { "@type": "Brand", name: "NAL · 날빛" };
+      data.offers = { "@type": "Offer", price: item.price, priceCurrency: "KRW", availability: "https://schema.org/InStock", url: offerUrl };
+    } else {
+      data["@type"] = "WebPage";
+    }
+  }
+
   function updateProductMetadata(item) {
     const title = `${item.title} | NAL 마음도구 · 날빛`;
     document.title = title;
@@ -869,11 +887,10 @@
     setMeta('meta[property="og:url"]', canonical);
     const cover = globalThis.NALStore.safePublicUrl(item.coverImage);
     if (cover) setMeta('meta[property="og:image"]', new URL(cover, canonicalOrigin).href);
-    const data = { "@context": "https://schema.org", "@type": "Product", name: item.title, description: item.summary || item.description, sku: item.id, url: canonical, brand: { "@type": "Brand", name: "NAL · 날빛" } };
+    const data = { "@context": "https://schema.org", name: item.title, description: item.summary || item.description, url: canonical };
     if (cover) data.image = new URL(cover, canonicalOrigin).href;
-    data.additionalProperty = [["파일형식",item.fileFormat],["페이지",item.pageCount],["저자",item.author]].filter(([,value])=>value != null).map(([name,value])=>({"@type":"PropertyValue",name,value}));
     const purchase = globalThis.NALStore.purchase(item, "");
-    if (purchase.url && (purchase.label === "구매하기" || purchase.label === "무료 다운로드")) data.offers = { "@type": "Offer", price: item.price, priceCurrency: "KRW", availability: "https://schema.org/InStock", url: purchase.url };
+    describeCatalogItem(data, item, purchase.label === "구매하기" && purchase.url ? new URL(purchase.url, canonical).href : null);
     const script = document.querySelector('script[type="application/ld+json"]');
     if (script) script.textContent = JSON.stringify(data);
   }

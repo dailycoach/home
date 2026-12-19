@@ -144,7 +144,7 @@ for (const item of publicItems(products)) {
       : item.deliveryType === 'digital'
       ? '파일형식·페이지수·미리보기·다운로드·이용 범위는 확정된 내용만 공개합니다.'
       : '가격·재고·배송 정보는 확정된 내용만 공개합니다. 현재 등록 상태를 확인해 주세요.',
-    schemaType: 'Product',
+    schemaType: 'WebPage',
     product: item,
     ogImage: item.coverImage,
     ogImageAlt: item.coverImageAlt || `${item.title} 상품 비주얼 콘셉트`,
@@ -195,6 +195,24 @@ for (const page of pages) {
   }
 }
 
+function describeCatalogItem(data, item, offerUrl) {
+  if (item.stockStatus === "available" && item.price === 0 && item.fileFormat === "PDF") {
+    data["@type"] = "Book";
+    data.bookFormat = "https://schema.org/EBook";
+    data.isAccessibleForFree = true;
+    data.inLanguage = "ko-KR";
+    if (Number.isInteger(item.pageCount) && item.pageCount > 0) data.numberOfPages = item.pageCount;
+    if (item.author) data.author = item.author;
+  } else if (offerUrl && Number.isFinite(item.price) && item.price > 0 && ["available", "inStock"].includes(item.stockStatus)) {
+    data["@type"] = "Product";
+    data.sku = item.id;
+    data.brand = { "@type": "Brand", name: "NAL · 날빛" };
+    data.offers = { "@type": "Offer", price: item.price, priceCurrency: "KRW", availability: "https://schema.org/InStock", url: offerUrl };
+  } else {
+    data["@type"] = "WebPage";
+  }
+}
+
 function jsonLd(page) {
   const base = {
     '@context': 'https://schema.org',
@@ -207,12 +225,7 @@ function jsonLd(page) {
     }
   };
   if (page.ogImage) base.image = absoluteUrl(page.ogImage);
-  if (page.product) {
-    base.sku = page.product.id;
-    base.brand = { '@type': 'Brand', name: 'NAL · 날빛' };
-    base.additionalProperty = [['파일형식',page.product.fileFormat],['페이지',page.product.pageCount],['저자',page.product.author]].filter(([,value])=>value != null).map(([name,value])=>({ '@type':'PropertyValue', name, value }));
-    if (Number.isFinite(page.product.price) && page.product.purchaseUrl && page.product.stockStatus === 'available') base.offers = { '@type': 'Offer', price: page.product.price, priceCurrency: 'KRW', url: absoluteUrl(page.product.purchaseUrl), availability: 'https://schema.org/InStock' };
-  }
+  if (page.product) describeCatalogItem(base, page.product, page.product.purchaseUrl ? absoluteUrl(page.product.purchaseUrl) : null);
   return JSON.stringify(base).replaceAll('<', '\\u003c');
 }
 
