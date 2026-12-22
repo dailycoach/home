@@ -123,3 +123,40 @@
  html.dc-motion-on .path-view.dc-route-enter .path-art img{animation:dc-path-art 950ms var(--dc-ease-out) both}
  @keyframes dc-path-art{from{transform:scale(1.045)}to{transform:scale(1)}}
 }
+
+/* Sector palettes and photography */
+[data-sector=self]{--ink:#29241e;--paper:#eee4d4;--note:#574a3c}
+[data-sector=coaching]{--ink:#101b30;--paper:#d7e1f6;--note:#344665}
+[data-sector=coaches]{--ink:#211d2e;--paper:#e2d8f2;--note:#51415c}
+[data-sector=education]{--ink:#102824;--paper:#d8e6dc;--note:#324b41}
+[data-sector=everyday]{--ink:#352326;--paper:#f5e2db;--note:#724847}
+.path-hero{background:var(--ink);border:0;border-radius:6px;isolation:isolate}
+.path-hero-copy p:not(.eyebrow){word-break:keep-all;text-wrap:pretty}
+:is([data-sector=self],[data-sector=everyday]) .path-hero h1{font-family:var(--serif);font-weight:500;letter-spacing:-.06em}
+:is([data-sector=self],[data-sector=everyday]) .path-hero{background:var(--paper);color:var(--ink)}
+:is([data-sector=self],[data-sector=everyday]) .path-hero-copy p{color:var(--note)}
+:is([data-sector=self],[data-sector=everyday]) .path-hero-copy .primary{background:var(--ink);color:var(--paper)}
+:is([data-sector=self],[data-sector=everyday]) .path-hero-copy .circle-arrow{background:var(--paper);color:var(--ink)}
+@media(min-width:761px){
+ .path-hero{min-height:clamp(410px,40vw,600px)}
+ .path-hero-copy{padding-inline:clamp(28px,4vw,68px)}
+ .path-hero h1{font-size:clamp(40px,5.2vw,78px)}
+ [data-sector=self] .path-art{position:absolute;inset:0 0 0 38%}
+ [data-sector=self] .path-art:after{background:linear-gradient(90deg,var(--paper),transparent 62%)}
+ [data-sector=self] .path-art img{object-position:65% 60%}
+ [data-sector=coaching] .path-art{order:-1;margin:5%;min-height:0;border-radius:50% 50% 4px 4px}
+ [data-sector=coaching] .path-hero{background:linear-gradient(125deg,#304a71,#101b30 64%)}
+ :is([data-sector=education],[data-sector=coaches]) .path-art{position:absolute;inset:0 0 0 25%}
+ :is([data-sector=education],[data-sector=coaches]) .path-art:after{background:linear-gradient(90deg,var(--ink) 1%,color-mix(in srgb,var(--ink) 92%,transparent) 22%,transparent 86%)}
+ [data-sector=everyday] .path-art{order:-1}
+ [data-sector=everyday] .path-art img{object-position:34% center}
+}
+@media(max-width:760px){
+ .path-hero{border-radius:8px}
+ .path-art{height:clamp(140px,50vw,235px);min-height:0}
+ [data-sector=self] .path-art img{object-position:center 60%}
+ [data-sector=coaching] .path-art{margin:16px 16px 0;border-radius:110px 110px 3px 3px}
+ [data-sector=coaches] .path-art:after,[data-sector=education] .path-art:after{background:linear-gradient(0deg,var(--ink),transparent 56%)}
+ .path-hero-copy p:not(.eyebrow){margin:14px 0 18px;line-height:1.58}
+}
+@media(max-width:365px){.path-art{height:124px}.path-hero-copy{padding-block:16px}}

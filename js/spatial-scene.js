@@ -108,19 +108,22 @@
     const vs=`
       attribute vec2 aUV;
       uniform vec4 uCrop;
-      uniform vec3 uCamera;
+      uniform mediump vec3 uCamera;
       varying vec2 vUV;
       void main(){
         vUV=aUV;
         // Camera-aligned depth field: doorway is further than the near walls/floor.
         float opening=smoothstep(.660,.728,aUV.x)*(1.0-smoothstep(.870,.905,aUV.x));
         opening*=1.0-smoothstep(.730,.815,aUV.y);
-        float floorNear=smoothstep(.765,1.0,aUV.y);
-        float depth=2.65+opening*3.8-floorNear*.85;
+        
+        float floorMix=smoothstep(.78,.99,aUV.y);
+        float horizon=1.0-smoothstep(.74,.96,aUV.y);
+        float depth=mix(2.9,6.45,opening*horizon);
+        depth=mix(depth,2.18,floorMix);
         vec2 ndc=vec2((aUV.x-uCrop.x)*2.0/uCrop.z-1.0,1.0-(aUV.y-uCrop.y)*2.0/uCrop.w);
         // The original photograph projects correctly at the rest camera.
         // Displacement changes perspective because every vertex has a distinct Z.
-        vec2 p=ndc*depth*1.045+uCamera.xy;
+        vec2 p=ndc*depth*1.063+uCamera.xy;
         float w=depth-uCamera.z;
         gl_Position=vec4(p,w*1.01-.20,w);
       }`;
@@ -128,7 +131,16 @@
       precision mediump float;
       varying vec2 vUV;
       uniform sampler2D uPhoto;
-      void main(){gl_FragColor=texture2D(uPhoto,vUV);}
+      uniform mediump vec3 uCamera;
+      void main(){
+        vec3 photo=texture2D(uPhoto,vUV).rgb;
+        vec2 source=vec2(.792,.485)+uCamera.xy*vec2(.08,-.08);
+        vec2 ray=(vUV-source)*vec2(1.65,1.);
+        float bloom=exp(-dot(ray,ray)*12.);
+        float glint=exp(-abs(ray.y)*105.)*exp(-abs(ray.x)*3.);
+        vec3 light=vec3(1.,.68,.30)*(bloom*(.12+uCamera.z*.26)+.045*glint);
+        gl_FragColor=vec4(photo+(1.-photo)*light,1.);
+      }
     `;
     function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);throw Error('shader');}return s}
     const v=shader(gl.VERTEX_SHADER,vs),f=shader(gl.FRAGMENT_SHADER,fs);
@@ -163,6 +175,7 @@
     }
     function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
     function wake(){if(!disposed&&activeScene()&&!raf)raf=requestAnimationFrame(draw)}
+    let entrance=0;
     function draw(now){
       raf=0;
       if(disposed||!activeScene()||gl.isContextLost())return;
@@ -173,14 +186,17 @@
       if(remaining<.0007){current=[...target]}
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.useProgram(program);
-      gl.uniform4fv(uCrop,crop);gl.uniform3fv(uCamera,current);
+      if(!entrance)entrance=now;
+      const ease=Math.pow(Math.max(0,1-(now-entrance)/1800),3);
+      gl.uniform4fv(uCrop,crop);
+      gl.uniform3f(uCamera,current[0]+.019*ease,current[1],current[2]+.13*ease);
       gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
       if(!ready&&gl.getError()!==gl.NO_ERROR){disposed=true;stop();hero.classList.remove('dc-scene-ready');canvas.dataset.engine='static-render-error';return}
       frames++;
       if(!ready)ready=true;canvas.dataset.engine='webgl-depth-mesh';hero.classList.add('dc-scene-ready');
       canvas.dataset.frames=String(frames);
       dirty=false;
-      if(remaining>.0007)wake();else last=0;
+      if(remaining>.0007||ease>.0003)wake();else last=0;
     }
     function setScroll(){
       const b=hero.getBoundingClientRect();
@@ -190,7 +206,7 @@
     function pointer(e){
       if(!activeScene()||e.pointerType==='touch')return;
       const b=hero.getBoundingClientRect(),x=clamp((e.clientX-b.left)/b.width,0,1),y=clamp((e.clientY-b.top)/b.height,0,1);
-      target[0]=(.5-x)*.30;target[1]=(y-.5)*.20;
+      target[0]=(.5-x)*.208;target[1]=(y-.5)*.16;
       hero.style.setProperty('--dc-light-x',(75+(x-.5)*9)+'%');hero.style.setProperty('--dc-light-y',(48+(y-.5)*10)+'%');
       wake();
     }

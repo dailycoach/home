@@ -137,3 +137,35 @@
 .detail-notice p{font-size:14px;line-height:1.66;color:var(--dc-color-text-soft);margin:0;overflow-wrap:anywhere}
 @media(max-width:760px){.detail-notice{display:block;padding:14px 15px;margin-top:9px}.detail-notice strong{display:block;margin-bottom:5px}.detail-notice p{font-size:13px}}
 .detail-image-caption{position:absolute;z-index:2;bottom:12px;right:12px;padding:5px 9px;background:#111517d9;color:#f6f4ed;font-size:11px;line-height:1.35;border-radius:6px}
+
+.detail-hero{border-radius:6px;border:0;background:var(--ink);isolation:isolate}
+.detail-hero-copy{z-index:1}
+.detail-hero h1{letter-spacing:-.067em}
+.detail-intro{word-break:keep-all;text-wrap:pretty;line-height:1.68}
+.detail-facts{border-radius:0;border-width:0 0 1px;margin-top:0;background:transparent}
+.detail-facts div{border:0;position:relative}
+.detail-facts div+div:before{position:absolute;content:'';top:24%;bottom:24%;left:0;width:1px;background:var(--detail-line)}
+.detail-facts dd{font-weight:550}
+:is(#detail-selfmap7,#detail-nal,#detail-disc16) .detail-hero{background:var(--paper);color:var(--ink)}
+:is(#detail-selfmap7,#detail-nal,#detail-disc16) .detail-hero :is(.detail-textlink,.detail-intro,.detail-kicker){color:var(--note)}
+:is(#detail-selfmap7,#detail-nal,#detail-disc16) .hero-action{background:var(--ink);color:var(--paper)}
+:is(#detail-selfmap7,#detail-nal,#detail-mentor6m) h1{font-family:var(--serif);font-weight:500}
+@media(min-width:761px){
+ .detail-hero h1{font-size:clamp(36px,4.45vw,74px)}
+ .detail-hero-copy{padding-inline:clamp(26px,4vw,70px)}
+ :is(#detail-ctc90,#detail-lcms) .detail-hero-art{position:absolute;inset:0 0 0 30%}
+ :is(#detail-ctc90,#detail-lcms) .detail-hero-art:after{background:linear-gradient(90deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 89%,transparent) 32%,transparent 84%)}
+ :is(#detail-disc16,#detail-mentor6m) .detail-hero-art{order:-1}
+ #detail-selfmap7 .detail-hero-art{margin:28px;min-height:0;border-radius:50% 50% 0 0}
+}
+@media(max-width:760px){
+ .detail-hero h1{font-size:clamp(28px,8.3vw,46px);line-height:1.22}
+ .detail-hero-copy{padding:23px 20px}
+ .detail-hero-art{height:clamp(142px,49vw,245px);min-height:0}
+ .detail-facts dt{font-size:12px}
+ .detail-facts div{padding-inline:8px}
+ .detail-facts dd{font-size:clamp(15px,4.6vw,22px)}
+ .detail-intro{font-size:15px;line-height:1.62}
+ #detail-nal .detail-hero-art img{object-position:center 56%}
+}
+@media(max-width:365px){.detail-hero-copy{padding:18px 15px}.detail-intro{font-size:14px}}

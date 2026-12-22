@@ -16,3 +16,51 @@ dialog{color:var(--paper);background:#15191b;border:1px solid #555c5c;border-rad
 .coach-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
 .coach-links .primary{margin:0;gap:14px}
 @media(max-width:900px){.independ.coach-intro{grid-template-columns:1fr}.coach-links{gap:10px 16px}}
+
+/* G10 — doorway, store and editorial navigation */
+.hero .coach-links .minor{color:#f5e4ca;min-height:44px;display:inline-flex;align-items:center;gap:10px;text-shadow:0 1px 8px #0009}
+.hero .coach-links .primary{background:linear-gradient(110deg,#fff7e9,#f0d1a1);box-shadow:0 8px 36px #c0843733}
+.hero .coach-links .primary:hover{background:#fff7ec}
+.hero-copy>p:not(.eyebrow){text-wrap:balance;word-break:keep-all}
+.hero .eyebrow{letter-spacing:.18em}
+#cpdp-store{isolation:isolate;position:relative;overflow:hidden;background:#151e24;padding-block:clamp(50px,7vw,106px);border:0}
+#cpdp-store:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101b23 3%,#101b23ee 36%,#101b2333 80%,#101b2366),url('../assets/education.webp') right 48%/66% auto no-repeat}
+#cpdp-store h2{font-size:clamp(28px,3.8vw,58px)}
+#cpdp-store p:not(.eyebrow){max-width:410px;word-break:keep-all;color:#eef1f2}
+#cpdp-store .primary{box-shadow:0 4px 26px #0003}
+.gate{border-radius:6px}
+.gate-self,.gate-everyday{font-family:var(--serif)}
+.gate-en,.gate p{font-family:var(--sans, sans-serif)}
+.gate-self h3,.gate-everyday h3{font-weight:500}
+.gate .gate-arrow{backdrop-filter:blur(8px)}
+.gate-coaching .gate-en{color:#c5daff}
+.gate-coaches .gate-en{color:#e2d4ff}
+.gate-education .gate-en{color:#d4ebd0}
+.gate-everyday .gate-en{color:#ffd5df}
+@media(min-width:1100px){
+ .gate-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+ .gate:nth-child(1){grid-column:span 7;min-height:415px}
+ .gate:nth-child(2){grid-column:span 5;min-height:415px}
+ .gate:nth-child(n+3){grid-column:span 4}
+ .hero .eyebrow{font-size:12px}
+ .hero h1{letter-spacing:-.071em}
+}
+@media(max-width:760px){
+ .hero-picture{object-position:81% center}
+ .hero:before{background:linear-gradient(0deg,#080d10f5 0%,#090d11d9 21%,#0b10149e 44%,transparent 72%),linear-gradient(90deg,#07090950,transparent 85%)}
+ .hero-inner{padding-block:32px 24px}
+ .hero .coach-links{gap:5px 16px}
+ .hero .coach-links .minor{font-size:14px}
+ .hero-copy>p:not(.eyebrow){margin:14px 0 21px;color:#fff;line-height:1.6}
+ .hero h1{line-height:1.17}
+ #cpdp-store{grid-template-columns:1fr;gap:18px;padding-top:100px;padding-bottom:36px}
+ #cpdp-store:before{background:linear-gradient(0deg,#101b23 6%,#101b23dc 54%,#101b2310),url('../assets/education.webp') center 34%/cover}
+ #cpdp-store p:not(.eyebrow){font-size:14px}
+ .gate:nth-child(n){border-radius:8px}
+}
+@media(max-width:760px) and (max-height:660px){
+ .hero-inner{padding-block:12px 8px}
+ .hero .eyebrow{margin-bottom:10px}
+ .hero .coach-links .primary{min-height:46px;padding:8px 15px}
+ .hero-copy>p:not(.eyebrow){margin:10px 0 12px}
+}
