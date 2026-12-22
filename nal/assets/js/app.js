@@ -803,7 +803,7 @@
     if (item.id === "nadaum-self-management" && globalThis.NALNadaum?.detail) {
       remember("programs", item.id);
       root.innerHTML = globalThis.NALNadaum.detail(item);
-      renderStickyCta(`3개월 ${formatPrice(item.enrollment?.pricePerPhase || item.price || 360000)} · 12회`, "단계 선택하기", "#nd-membership");
+      renderStickyCta("회당 10,000원 · 자유 참여", "참여 문의하기", "#nd-membership");
       return;
     }
     if (item.id === "life-control-monthly-gather") return renderMonthlyGatherDetail(item);
