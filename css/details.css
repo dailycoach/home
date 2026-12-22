@@ -169,3 +169,12 @@
  #detail-nal .detail-hero-art img{object-position:center 56%}
 }
 @media(max-width:365px){.detail-hero-copy{padding:18px 15px}.detail-intro{font-size:14px}}
+
+/* G11: keep eyes and the full seven-sided symbol visible on narrow screens. */
+@media(max-width:760px){
+ #detail-nal .detail-hero-art img{object-position:center 29%}
+ #detail-one-to-one .detail-hero-art img{object-position:center 24%}
+ #detail-ctc90 .detail-hero-art img{object-position:center 37%}
+ #detail-selfmap7 .detail-hero-art{background:#060b27}
+ #detail-selfmap7 .detail-hero-art img{object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent)}
+}

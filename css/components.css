@@ -24,7 +24,7 @@ dialog{color:var(--paper);background:#15191b;border:1px solid #555c5c;border-rad
 .hero-copy>p:not(.eyebrow){text-wrap:balance;word-break:keep-all}
 .hero .eyebrow{letter-spacing:.18em}
 #cpdp-store{isolation:isolate;position:relative;overflow:hidden;background:#151e24;padding-block:clamp(50px,7vw,106px);border:0}
-#cpdp-store:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101b23 3%,#101b23ee 36%,#101b2333 80%,#101b2366),url('../assets/education.webp') right 48%/66% auto no-repeat}
+#cpdp-store:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101b23 3%,#101b23ee 36%,#101b2333 80%,#101b2366),url('../assets/g11-cpdp.webp') right 48%/66% auto no-repeat}
 #cpdp-store h2{font-size:clamp(28px,3.8vw,58px)}
 #cpdp-store p:not(.eyebrow){max-width:410px;word-break:keep-all;color:#eef1f2}
 #cpdp-store .primary{box-shadow:0 4px 26px #0003}
@@ -54,7 +54,7 @@ dialog{color:var(--paper);background:#15191b;border:1px solid #555c5c;border-rad
  .hero-copy>p:not(.eyebrow){margin:14px 0 21px;color:#fff;line-height:1.6}
  .hero h1{line-height:1.17}
  #cpdp-store{grid-template-columns:1fr;gap:18px;padding-top:100px;padding-bottom:36px}
- #cpdp-store:before{background:linear-gradient(0deg,#101b23 6%,#101b23dc 54%,#101b2310),url('../assets/education.webp') center 34%/cover}
+ #cpdp-store:before{background:linear-gradient(0deg,#101b23 6%,#101b23dc 54%,#101b2310),url('../assets/g11-cpdp.webp') center 34%/cover}
  #cpdp-store p:not(.eyebrow){font-size:14px}
  .gate:nth-child(n){border-radius:8px}
 }
