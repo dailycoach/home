@@ -122,3 +122,12 @@
  .ux-nav a{padding:8px 8px;font-size:11px}
  .ux-heading h1{font-size:31px}
 }
+
+.cpdp-options{gap:0 20px;flex-wrap:wrap}
+#ux-cpdp .ux-actions{margin-top:16px}
+@media(max-width:760px){
+ .path-breadcrumb a,.path-end a,.feature-direct,.f-links a,.top .brand{display:inline-flex;align-items:center;min-height:44px}
+ .path-breadcrumb{padding-block:7px;flex-wrap:wrap;row-gap:0}
+ .path-breadcrumb a:first-child{min-width:32px;justify-content:center}
+ .f-links{row-gap:2px}
+}

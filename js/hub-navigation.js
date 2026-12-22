@@ -87,7 +87,7 @@
   if(a.matches('[data-gate]'))report('sector_open',area);
   else if(a.matches('.feature-link,[data-detail-link][href*="service/"]'))report('detail_open',area);
   else if(a.matches('[href*="/coach/#contact"],[href^="https://open.kakao.com/"]'))report('contact_open',area);
-  else if(a.matches('[href^="https://smartstore.naver.com/"]'))report('store_open',area);
+  else if(a.matches('[href^="https://smartstore.naver.com/"],[href="https://dailycoaching-cpdp-intake.dailycoaching.chatgpt.site/shop"]'))report('store_open',area);
   else if(a.matches('[href*="/apply/"][data-official-link]'))report('form_open',area);
   else if(a.matches('.detail-primary[target="_blank"],.feature-direct,.detail-option-link'))report('service_open',area);
  },true);
