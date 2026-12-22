@@ -77,3 +77,18 @@
  modal.addEventListener('click',e=>{const a=e.target.closest('a[data-detail-link]');if(a&&isPreview&&a.getAttribute('href').startsWith('#')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){opener=null;modal.close();}});
  modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 })();
+
+// Anonymous, in-page signals only. No storage or network requests.
+(() => {
+ const report=(step,area)=>document.dispatchEvent(new CustomEvent('dc:journey',{detail:{step,area}}));
+ const area=document.querySelector('.detail-hero')?'detail':document.querySelector('.path-hero')?'sector':document.querySelector('.hero')?'home':'guide';
+ document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href]'); if(!a)return;
+  if(a.matches('[data-gate]'))report('sector_open',area);
+  else if(a.matches('.feature-link,[data-detail-link][href*="service/"]'))report('detail_open',area);
+  else if(a.matches('[href*="/coach/#contact"],[href^="https://open.kakao.com/"]'))report('contact_open',area);
+  else if(a.matches('[href^="https://smartstore.naver.com/"]'))report('store_open',area);
+  else if(a.matches('[href*="/apply/"][data-official-link]'))report('form_open',area);
+  else if(a.matches('.detail-primary[target="_blank"],.feature-direct,.detail-option-link'))report('service_open',area);
+ },true);
+})();
