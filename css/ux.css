@@ -131,3 +131,19 @@
  .path-breadcrumb a:first-child{min-width:32px;justify-content:center}
  .f-links{row-gap:2px}
 }
+
+/* RELATION 6 launch candidate — all components are inert until approved templates are activated. */
+.relation6-promo{color:var(--dc-color-text);max-width:var(--dc-layout-max);margin:0 auto;padding:0 var(--space) 28px}
+.relation6-promo-path{padding:0;margin:32px 0;max-width:none}
+.relation6-promo-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);align-items:center;gap:clamp(20px,4vw,56px);padding:clamp(24px,4vw,48px);background:#efe4ca;color:#282924;border:1px solid #d9b786;border-radius:20px}
+.relation6-promo .relation6-kicker{margin:0 0 12px;font-size:14px;font-weight:750;color:#6d4e2c;letter-spacing:.04em}
+.relation6-promo h2{font-size:clamp(28px,3.5vw,48px);line-height:1.2;letter-spacing:-.055em;margin:0;color:#262720;font-weight:750}
+.relation6-promo-copy>p:not(.relation6-kicker){font-size:16px;line-height:1.65;margin:12px 0 0;color:#47453e;word-break:keep-all;overflow-wrap:anywhere}
+.relation6-meta{display:flex;gap:8px 18px;flex-wrap:wrap;list-style:none;padding:0;margin:18px 0 0;color:#4d483d;font-size:14px;font-weight:650}
+.relation6-meta li{margin:0;padding:0}
+.relation6-action{display:grid;gap:10px;justify-items:start;align-content:center}
+.relation6-promo .relation6-button{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:12px 20px;border-radius:999px;background:#323f32;color:#fff;font-weight:750;font-size:16px;text-decoration:none;white-space:normal;text-align:center;line-height:1.4}
+.relation6-promo .relation6-button:hover{background:#202d22;color:#fff}
+.relation6-promo .relation6-button:focus-visible{outline:3px solid #63451c;outline-offset:4px}
+.relation6-action p{font-size:14px;line-height:1.55;color:#565044;margin:0;word-break:keep-all}
+@media(max-width:760px){.relation6-promo{padding-bottom:20px}.relation6-promo-path{padding:0;margin:24px 0}.relation6-promo-inner{grid-template-columns:minmax(0,1fr);padding:24px;gap:18px;border-radius:16px}.relation6-promo .relation6-button{width:100%;min-height:50px}.relation6-action{justify-items:stretch}.relation6-meta{gap:6px 12px}.relation6-promo h2{font-size:clamp(26px,6.4vw,36px)}}
