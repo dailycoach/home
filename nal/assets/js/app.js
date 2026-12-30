@@ -158,6 +158,7 @@
     if (!url) {
       return `<div class="nal-media-placeholder ${className}" role="img" aria-label="${escapeHtml(alt)}"><span>IMAGE / READY</span></div>`;
     }
+    if (/nal-life-control-0(?:[123]-cover|4-genz-zine)\.webp(?:[?#]|$)/.test(url)) options = { ...options, width: 1200, height: 1703 };
     const mobileUrl = safeUrl(options.mobileSrc);
     const loading = options.eager ? "eager" : "lazy";
     const priority = options.eager ? ' fetchpriority="high"' : "";
@@ -335,7 +336,7 @@
       const route = itemRoute("programs", item);
       const cover = "/nal/assets/images/catalog/gather/nal-life-control-04-genz-zine.webp";
       return '<article class="nal-card nal-card--gather nal-card--reading" data-catalog-id="' + escapeHtml(item.id) + '">'
-        + '<div class="nal-card__media">' + imageMarkup(cover, "요즘 나, 이렇습니다. 월간 소책자 표지", "", {width:1200,height:1600}) + '</div>'
+        + '<div class="nal-card__media">' + imageMarkup(cover, "요즘 나, 이렇습니다. A5 28쪽 월간 소책자 표지", "", {width:1200,height:1703}) + '</div>'
         + '<div class="nal-card__body"><p class="nal-card__eyebrow">매달 선택을 연습하는 모임</p><h3 class="nal-card__title"><a href="' + route + '">'
         + escapeHtml(item.title) + '</a></h3><p class="nal-card__summary">현실·마음·선택을 살피고, 마지막에는 한 달의 나를 기록하는 시간.</p>'
         + '<p class="nal-card__details">Zoom · 매월 네 번' + (typeof item.price === 'number' ? ' · 4주 ' + formatPrice(item.price) : '') + '</p></div></article>';
@@ -632,8 +633,8 @@
       <p class="nal-essential-spotlight__lead">지금, 가장 먼저 펼칠 한 권</p>
       <h2>계획이<br>어긋난 날에도</h2>
       <p class="nal-essential-spotlight__sub">뜻대로 되지 않는 하루에도,<br>내 손에 남아 있는 선택을 알아보는 시간.</p>
-      <p class="nal-essential-spotlight__description">여덟 편의 일상 에세이와 각각의 질문 한 장. 글마다 길이를 달리해 천천히 읽고, 오늘의 작은 한걸음을 남깁니다.</p>
-      <div class="nal-essential-spotlight__meta"><strong>무료 공개</strong><span>김철웅 · PDF 35쪽</span><span>로그인 없이 이용</span></div>
+      <p class="nal-essential-spotlight__description">여덟 편의 일상 에세이와 기존·심화 질문 16개, 장별 삽화. 글마다 길이를 달리해 천천히 읽고, 오늘의 작은 한걸음을 남깁니다.</p>
+      <div class="nal-essential-spotlight__meta"><strong>무료 공개</strong><span>김철웅 · A5 PDF 49쪽</span><span>로그인 없이 이용</span></div>
       <div class="nal-essential-spotlight__actions">
         <a class="nal-essential-spotlight__download" href="/nal/assets/downloads/free/nal-life-control-01-plan-changes.pdf" download>무료 PDF 받기 <span aria-hidden="true">↗</span></a>
         <a class="nal-essential-spotlight__detail" href="/nal/shop/nal-life-control-01-plan-changes/">책 살펴보기 <span aria-hidden="true">→</span></a>
@@ -643,11 +644,11 @@
       <p class="nal-essential-spotlight__next">함께 연습하는 시간 <a href="/nal/gather/life-control-monthly/">매월 4회 Zoom 알아차림·셀프코칭 모임 →</a></p>
     </div>
     <a class="nal-essential-spotlight__cover" href="/nal/shop/nal-life-control-01-plan-changes/" aria-label="필독서 계획이 어긋난 날에도 상품 상세">
-      <img src="/nal/assets/images/catalog/shop/life-control/nal-life-control-01-cover.webp" alt="짙은 숲색과 금박 느낌 타이포그래피의 계획이 어긋난 날에도 실제 표지" width="1200" height="1600" loading="eager" decoding="async">
+      <img src="/nal/assets/images/catalog/shop/life-control/nal-life-control-01-cover.webp" alt="비 오는 역에서 기차를 기다리는 인물이 그려진 실제 A5 PDF 표지" width="1200" height="1703" loading="eager" decoding="async">
     </a>
   </div>
 </section>` : "";
-    const monthlyGatherPromo = collection === "programs" && pageType === "gather" && !["q","category","status","format"].some(k => params.get(k)) && (!params.get("sort") || params.get("sort") === "recommended") && publicItems(state.programs).some(entry => entry.id === "life-control-monthly-gather") ? "<section class=\"nal-genz-preview\" aria-label=\"삶의 통제권 연습 월간 셀프코칭 모임\">\n  <div class=\"nal-genz-preview__wrap\">\n    <div>\n      <p class=\"nal-genz-preview__eyebrow\">NAL · 월간 알아차림·셀프코칭 / Zoom</p>\n      <h2>계획대로는 안 됐으니까,<br>다시 선택하자.</h2>\n      <p>현실을 보고, 마음을 알아차리고, 오늘의 선택을 연습합니다. 마지막엔 한 달의 나를 기록해요.</p>\n      <a class=\"nal-genz-preview__link\" href=\"/nal/gather/life-control-monthly/\">모임 살펴보기 ↗</a>\n    </div>\n    <div class=\"nal-genz-preview__covers\" aria-label=\"시리즈 세 권과 새로운 4주차 소책자\">\n      <img src=\"/nal/assets/images/catalog/shop/life-control/nal-life-control-01-cover.webp\" alt=\"삶의 통제권 연습 1권 표지\" width=\"1200\" height=\"1600\" loading=\"eager\" decoding=\"async\">\n      <img src=\"/nal/assets/images/catalog/shop/life-control/nal-life-control-02-cover.webp\" alt=\"삶의 통제권 연습 2권 표지\" width=\"1200\" height=\"1600\" loading=\"eager\" decoding=\"async\">\n      <img src=\"/nal/assets/images/catalog/shop/life-control/nal-life-control-03-cover.webp\" alt=\"삶의 통제권 연습 3권 표지\" width=\"1200\" height=\"1600\" loading=\"eager\" decoding=\"async\">\n      <img src=\"/nal/assets/images/catalog/gather/nal-life-control-04-genz-zine.webp\" alt=\"요즘 나, 이렇습니다. 새로운 4주차 표지\" width=\"1200\" height=\"1600\" loading=\"eager\" decoding=\"async\">\n    </div>\n  </div>\n</section>" : "";
+    const monthlyGatherPromo = collection === "programs" && pageType === "gather" && !["q","category","status","format"].some(k => params.get(k)) && (!params.get("sort") || params.get("sort") === "recommended") && publicItems(state.programs).some(entry => entry.id === "life-control-monthly-gather") ? "<section class=\"nal-genz-preview\" aria-label=\"삶의 통제권 연습 월간 셀프코칭 모임\">\n  <div class=\"nal-genz-preview__wrap\">\n    <div>\n      <p class=\"nal-genz-preview__eyebrow\">NAL · 월간 알아차림·셀프코칭 / Zoom</p>\n      <h2>계획대로는 안 됐으니까,<br>다시 선택하자.</h2>\n      <p>현실을 보고, 마음을 알아차리고, 오늘의 선택을 연습합니다. 마지막엔 한 달의 나를 기록해요.</p>\n      <a class=\"nal-genz-preview__link\" href=\"/nal/gather/life-control-monthly/\">모임 살펴보기 ↗</a>\n    </div>\n    <div class=\"nal-genz-preview__covers\" aria-label=\"시리즈 세 권과 새로운 4주차 소책자\">\n      <img src=\"/nal/assets/images/catalog/shop/life-control/nal-life-control-01-cover.webp\" alt=\"삶의 통제권 연습 1권 표지\" width=\"1200\" height=\"1703\" loading=\"eager\" decoding=\"async\">\n      <img src=\"/nal/assets/images/catalog/shop/life-control/nal-life-control-02-cover.webp\" alt=\"삶의 통제권 연습 2권 표지\" width=\"1200\" height=\"1703\" loading=\"eager\" decoding=\"async\">\n      <img src=\"/nal/assets/images/catalog/shop/life-control/nal-life-control-03-cover.webp\" alt=\"삶의 통제권 연습 3권 표지\" width=\"1200\" height=\"1703\" loading=\"eager\" decoding=\"async\">\n      <img src=\"/nal/assets/images/catalog/gather/nal-life-control-04-genz-zine.webp\" alt=\"요즘 나, 이렇습니다. 새로운 4주차 표지\" width=\"1200\" height=\"1703\" loading=\"eager\" decoding=\"async\">\n    </div>\n  </div>\n</section>" : "";
     const listedItems = monthlyGatherPromo ? items.filter(entry => entry.id !== "life-control-monthly-gather") : items;
     const membershipCourses = collection === "programs" && pageType === "class" ? listedItems.filter((item) => ["membership", "phased"].includes(item.track)) : [];
     const membershipHtml = membershipCourses.map((item) => globalThis.NALNadaum?.feature ? globalThis.NALNadaum.feature(item) : `<section class="nal-section"><div class="nal-container"><div class="card-grid">${programCard(item)}</div></div></section>`).join("");

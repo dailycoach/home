@@ -18,7 +18,7 @@
 .nal-essential-spotlight__detail:hover,.nal-essential-spotlight__detail:focus-visible{background:rgba(255,255,255,.09)}
 .nal-essential-spotlight__cover{display:block;width:min(100%,332px);margin-inline:auto;box-shadow:0 23px 53px rgba(2,11,5,.45);transform:rotate(1.5deg);transition:transform .24s ease}
 .nal-essential-spotlight__cover:hover,.nal-essential-spotlight__cover:focus-visible{transform:rotate(0deg) translateY(-4px)}
-.nal-essential-spotlight__cover img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid rgba(223,174,101,.38)}
+.nal-essential-spotlight__cover img{display:block;width:100%;height:auto;aspect-ratio:1200/1703;object-fit:cover;border:1px solid rgba(223,174,101,.38)}
 .nal-card--essential{outline:2px solid #b9935e;outline-offset:-2px}
 .nal-essential-card-label{display:inline-flex;align-items:center;justify-content:center;padding:.3rem .53rem;background:#132c1e;color:#f1d1a2;font-size:.75rem;font-weight:700;letter-spacing:.04em}
 @media(max-width:760px){.nal-essential-spotlight__inner{grid-template-columns:1fr;gap:2.5rem;padding-block:3rem 3.4rem}.nal-essential-spotlight__cover{width:min(61vw,250px)}.nal-essential-spotlight__actions a{flex:1;min-width:145px}.nal-essential-spotlight__meta{font-size:.8rem}}
@@ -34,3 +34,10 @@ body[data-page="listing"][data-collection="products"] .nal-page-hero h1{font-siz
 .nal-essential-spotlight__next span{display:inline-block;padding:0 .4rem;font-weight:800;color:#f4d3a2}
 .nal-essential-spotlight__next a{color:#f4d3a2!important;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 .nal-essential-spotlight__next a:hover,.nal-essential-spotlight__next a:focus-visible{color:#fff1d0!important}
+
+/* NAL LIFE CONTROL -- A5 actual covers only */
+.nal-static-detail-image img[src*="/life-control/nal-life-control-"],
+.nal-static-list__image img[src*="/life-control/nal-life-control-"],
+.nal-commerce-gallery__main img[src*="/life-control/nal-life-control-"]{width:100%;height:auto;aspect-ratio:1200/1703;object-fit:contain}
+body[data-collection="products"] .nal-card[data-catalog-id^="nal-life-control-"] .nal-card__media{aspect-ratio:1200/1703}
+body[data-collection="products"] .nal-card[data-catalog-id^="nal-life-control-"] .nal-card__media img{object-fit:contain}

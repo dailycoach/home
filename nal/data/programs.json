@@ -90,11 +90,19 @@
       "summary": "거절과 요청, 상대의 반응까지. 배우고 직접 말하며 피드백으로 개선하는 120분 Zoom 실전 대화 훈련",
       "description": "김철웅 코치의 전문 강의와 대화 시범 이후 3인 1조로 실행자·상대역·관찰자 역할을 바꾸며 거절과 요청, 대응과 조율을 연습합니다.",
       "category": "대화·커뮤니케이션",
-      "tags": ["커뮤니케이션", "거절", "요청", "실전 훈련", "ZOOM"],
+      "tags": [
+        "커뮤니케이션",
+        "거절",
+        "요청",
+        "실전 훈련",
+        "ZOOM"
+      ],
       "coverImage": "/nal/assets/images/catalog/class/nal-class-dialogue-lab-editorial.webp",
       "coverImageMobile": "/nal/assets/images/catalog/class/nal-class-dialogue-lab-editorial-mobile.webp",
       "coverImageAlt": "따뜻한 공간에서 마주한 두 청년의 대화 장면을 크림·코발트 종이 콜라주로 표현한 이미지",
-      "gallery": ["/nal/assets/images/catalog/class/nal-class-dialogue-lab-editorial.webp"],
+      "gallery": [
+        "/nal/assets/images/catalog/class/nal-class-dialogue-lab-editorial.webp"
+      ],
       "hostId": "kim-cheol-woong",
       "format": "online",
       "location": "ZOOM LIVE",
@@ -113,7 +121,10 @@
       "originalPrice": null,
       "status": "comingSoon",
       "difficulty": "입문",
-      "materials": ["안정적인 인터넷 환경", "마이크"],
+      "materials": [
+        "안정적인 인터넷 환경",
+        "마이크"
+      ],
       "includedItems": [],
       "activities": [
         "자기주장적 의사소통과 거절·요청의 원리를 배우고 시범을 관찰합니다.",
@@ -2019,7 +2030,97 @@
         "capacityPerPhase": 20,
         "recruitmentNote": "정원 20명 · 선착순 모집"
       }
+    },
+    {
+      "id": "life-control-monthly-gather",
+      "slug": "life-control-monthly",
+      "tags": [
+        "NAL GATHER",
+        "삶의 통제권 연습",
+        "알아차림",
+        "셀프코칭",
+        "현실",
+        "마음",
+        "선택",
+        "작은 실천",
+        "Zoom",
+        "정기모임"
+      ],
+      "type": "gather",
+      "price": 9900,
+      "title": "삶의 통제권 연습",
+      "format": "online",
+      "hostId": "kim-cheol-woong",
+      "status": "open",
+      "endDate": null,
+      "endTime": "11:30",
+      "gallery": [
+        "/nal/assets/images/catalog/shop/life-control/nal-life-control-01-cover.webp",
+        "/nal/assets/images/catalog/shop/life-control/nal-life-control-02-cover.webp",
+        "/nal/assets/images/catalog/shop/life-control/nal-life-control-03-cover.webp",
+        "/nal/assets/images/catalog/gather/nal-life-control-04-genz-zine.webp"
+      ],
+      "summary": "현실과 마음을 알아차리고, 오늘 가능한 한 걸음을 찾아 일상에서 연습하는 월간 Zoom 셀프코칭 모임.",
+      "capacity": null,
+      "category": "정기모임",
+      "duration": "회당 60분",
+      "featured": true,
+      "location": "Zoom 온라인 · 링크는 모임 운영 채널에서 별도 안내",
+      "subtitle": "계획대로 되지 않는 날에도, 오늘 가능한 선택을 찾아가는 네 번의 만남.",
+      "createdAt": "2026-10-24",
+      "frequency": "매주 토요일 오전 10시 30분 · 월 4회",
+      "groupChat": true,
+      "materials": [
+        "무료 전자책 01 《계획이 어긋난 날에도》",
+        "무료 전자책 02 《마음까지 내 뜻대로 되지는 않아서》",
+        "무료 전자책 03 《오늘 내가 할 수 있는 만큼》",
+        "개인 기록용 메모나 노트"
+      ],
+      "published": true,
+      "sourceUrl": null,
+      "startDate": null,
+      "startTime": "10:30",
+      "updatedAt": "2026-12-31",
+      "activities": [
+        "1주 · REALITY / 《계획이 어긋난 날에도》: 실제로 일어난 일과 지금 바꾸거나 조율할 수 있는 조건을 읽고 나누기",
+        "2주 · FEELING / 《마음까지 내 뜻대로 되지는 않아서》: 감정을 없애려 하기보다 마음이 말해주는 필요와 행동의 선택을 구분하기",
+        "3주 · CHOICE / 《오늘 내가 할 수 있는 만큼》: 거창한 결심보다 다음 행동이 가능해지는 조건과 도움 요청을 살피기",
+        "4주 · MONTHLY ZINE / 《요즘 나, 이렇습니다.》: 현실·마음·선택의 세 문장을 같은 장면에 엮어 월간 자기 인터뷰 한 편으로 기록하기"
+      ],
+      "coverImage": "/nal/assets/images/catalog/gather/nal-life-control-04-genz-zine.webp",
+      "difficulty": "입문 · 완독 불필요",
+      "productIds": [
+        "nal-life-control-01-plan-changes",
+        "nal-life-control-02-mind-not-always-obey",
+        "nal-life-control-03-today-as-i-can"
+      ],
+      "description": "에세이는 대화를 여는 도구입니다. 첫 주에는 현실과 내가 조율할 수 있는 조건을 구분하고, 둘째 주에는 감정과 필요를 알아차립니다. 셋째 주에는 오늘 가능한 선택과 행동을 찾고, 마지막 주에는 《요즘 나, 이렇습니다.》에 한 달의 경험을 기록합니다. 완독이나 발표는 필요하지 않습니다.",
+      "safetyGuide": [
+        "말하기·채팅·개인 기록은 선택할 수 있으며 카메라를 꼭 켜지 않아도 됩니다.",
+        "다른 참여자의 경험을 진단·평가하거나 요청받지 않은 해결책을 제시하지 않습니다.",
+        "참여자의 이야기와 화면을 동의 없이 녹화·캡처·외부 공유하지 않습니다.",
+        "이 모임은 알아차림·셀프코칭 활동이며 심리치료나 전문 상담을 대신하지 않습니다.",
+        "매주 토요일 오전 10시 30분~11시 30분 Zoom으로 진행하며, 참가비는 4주 전체 9,900원입니다.",
+        "인원 사전 제한은 두지 않지만 Zoom 동시 참여는 회의 수용 인원과 시간 제한을 따릅니다."
+      ],
+      "sessionCount": 4,
+      "soloFriendly": true,
+      "coverImageAlt": "창가에서 노트에 한 달의 이야기를 기록하는 인물이 담긴 요즘 나, 이렇습니다. A5 출판개정본 표지",
+      "featuredOrder": -30,
+      "includedItems": [
+        "4주차 모임용 A5 28쪽 출판개정 워크북 《요즘 나, 이렇습니다.》 — 참여자에게 운영 안내를 통해 제공"
+      ],
+      "originalPrice": null,
+      "applicationUrl": "https://open.kakao.com/o/grzZAnUi",
+      "recommendedFor": [
+        "뜻대로 되지 않는 하루에서 내가 선택할 수 있는 것을 발견하고 싶은 사람",
+        "감정을 억지로 바꾸기보다 내 반응과 필요를 알아차리고 싶은 사람",
+        "거창한 결심보다 오늘 가능한 한 걸음을 연습하고 싶은 사람"
+      ],
+      "remainingSeats": null,
+      "beginnerFriendly": true,
+      "coverImageMobile": "/nal/assets/images/catalog/gather/nal-life-control-04-genz-zine.webp",
+      "relatedContentIds": []
     }
   ]
 }
-
