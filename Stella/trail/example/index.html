@@ -1,0 +1,840 @@
+<!doctype html><html lang="ko"><head><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#050b1c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>별을 잇는 밤 · 알아차림 별자리</title>
+<style>@font-face{font-family:"Pear Sans";src:url(/Stella/assets/57c732d1396091.woff2) format("woff2");font-weight:100 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Gowun Batang";src:url(/Stella/assets/c13fbfa0755339.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Gowun Batang";src:url(/Stella/assets/97a2245f89d9c2.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+:root{--ui:var(--guide);--display:"Pear Sans",var(--guide);--reading:"Gowun Batang",StarSerif,"Noto Serif CJK KR","Batang",serif}
+
+*{box-sizing:border-box}body{margin:0;color:#fff6e2;background:#050918;font:16px/1.5 var(--ui);letter-spacing:-.025em;word-break:keep-all;--gold:#ffda93;--accent:var(--gold)}button,a,input{color:inherit;font:inherit;letter-spacing:inherit}button,a{cursor:pointer;background:none;border:0;min-height:44px;padding:5px 12px;text-decoration:none;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid #ffe3aa;outline-offset:3px;border-radius:9px}
+#game{height:100svh;min-height:620px;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#091126,#060a17)}
+#scene{position:absolute;inset:0 0 0;bottom:clamp(152px,21svh,235px);overflow:hidden;background:#090d1f}
+#desert{position:absolute;inset:0;background:linear-gradient(#04071970,#0000 42%,#05091800 80%,#050918),url(/Stella/assets/94c8bffa70664a.webp) center /100% 100%}
+#scene:after{content:'';position:absolute;inset:auto 0 0;height:15%;background:linear-gradient(transparent,#050918);pointer-events:none}
+header,.row,footer,.brand,.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{position:absolute;z-index:5;left:4%;right:4%;font-size:14px}
+header{top:max(14px,env(safe-area-inset-top))}.brand{font-weight:600;letter-spacing:.06em}.brand b{color:var(--gold);font-size:29px;line-height:1}header button{border:1px solid #ffffff35;background:#06091c89;border-radius:28px;padding:7px 17px;color:#ffe3b1}.nav{gap:8px}
+footer{bottom:max(10px,env(safe-area-inset-bottom));font-size:13px;color:#adb9d0}footer a,footer button{padding:8px 4px;display:flex;align-items:center}
+#intro{position:absolute;inset:14% 0 auto;text-align:center;pointer-events:none;text-shadow:0 2px 18px #050918}
+h1,h2,p{margin:0}h1,h2,#line{font-family:var(--reading);font-weight:400}
+h1{font-size:clamp(32px,4.4vw,64px);letter-spacing:.06em;line-height:1.42}#intro small,#mark{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:500}
+#scene canvas,#constellation{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{position:absolute;inset:0}
+.star{position:absolute;transform:translate(-50%,-50%);width:min(27vw,168px);height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0;gap:3px;color:var(--tone);transition:opacity .2s}
+.star svg{width:54px;height:54px;flex:none;overflow:visible;filter:drop-shadow(0 0 8px currentColor)}
+.star .core{animation:pulse 2.7s ease-in-out infinite alternate;transform-origin:center}
+.star .ring{transform-origin:center;animation:orbit 24s linear infinite}
+.star strong{font-size:clamp(14px,1.36vw,20px);font-weight:550;color:#fff8e5;text-shadow:0 1px 3px #02031c,0 2px 14px #000;padding:3px 10px;border-radius:18px;background:#090c23aa;white-space:nowrap}
+.star .sub{font-size:12px;letter-spacing:.07em;text-shadow:0 1px 5px #030417;background:#090e2040}
+.star:hover svg,.star:focus-visible svg{scale:1.2}.star.miss{opacity:.35}.star.found svg{scale:1.6}
+#actor{position:absolute;width:clamp(63px,10svh,123px);aspect-ratio:110/118;transform:translate(-50%,-96%);pointer-events:none;left:50%;top:82%;filter:drop-shadow(0 2px 3px #22101a)}
+#actor:after{content:'';position:absolute;bottom:0;left:15%;height:6%;width:74%;background:#110a20ab;filter:blur(3px);border-radius:100%}
+.pilgrim{width:100%;overflow:visible;transform:scaleX(var(--dir,1))}
+.walking .boot{animation:step .21s ease-in-out infinite alternate;transform-origin:54px 78px}.walking .b2{animation-direction:alternate-reverse}.walking .coat{animation:bob .42s infinite}.scarf{animation:wave 1.2s infinite alternate;transform-origin:48px 29px}.lamp{animation:flame 2.3s infinite alternate;transform-origin:86px 45px}
+@keyframes wave{to{transform:rotate(9deg)}}@keyframes flame{to{transform:rotate(9deg);filter:drop-shadow(0 0 9px #ffae3a)}}@keyframes step{from{transform:rotate(-21deg)}to{transform:rotate(24deg)}}@keyframes bob{50%{transform:translateY(-3px)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes pulse{to{transform:scale(.79);opacity:.75}}
+#story{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);width:min(91%,840px);text-align:center;min-height:clamp(122px,17svh,206px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:3}
+#line{font-size:clamp(20px,1.9vw,30px);line-height:1.5;text-wrap:balance;text-shadow:0 2px 10px #030519}
+#clue{color:#c3d3e9;font-size:15px;text-wrap:balance}
+#actions{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+#actions button,#popup button,.go{background:#15223a;border:1px solid #65738b;border-radius:12px;font-size:14px;padding:8px 16px}
+#actions .lit,#popup .lit{background:#ffdd9c;color:#171121;border-color:transparent;font-weight:650}
+[hidden]{display:none!important}
+dialog{background:linear-gradient(145deg,#162642,#0a1022);color:#fff4d8;border:1px solid #eed4a948;padding:24px;border-radius:22px;width:min(92vw,480px);max-height:90svh}
+dialog::backdrop{background:#020617ab;backdrop-filter:blur(6px)}dialog p,dialog li{font-size:15px;color:#d3def1;margin:13px 0}dialog ol{padding-left:19px}dialog .row{margin:8px 0}dialog input{width:100%;min-height:52px;background:#060e20;border:1px solid #8391ad;border-radius:8px;padding:9px 12px;margin:12px 0}
+#popup .entry{display:flex;text-align:left;align-items:center;justify-content:space-between;margin:10px 0;width:100%;padding:16px}
+#popup small{color:#cddbf1}.row h2{font-size:24px}
+@media(max-width:700px){
+#desert{background-size:100% 100%,auto 100%;background-position:center,54% center}
+header{font-size:12px}.brand{gap:6px}.nav{gap:5px}header button{padding:5px 10px}
+#scene{bottom:175px}#story{bottom:52px;min-height:153px;gap:7px}#intro{top:15%}#intro small,#mark{font-size:11px}
+#line{font-size:19px}#clue{font-size:14px}.star strong{font-size:14px;padding:2px 7px}.star .sub{font-size:11px}.star svg{width:48px;height:48px}footer{font-size:12px;gap:2px;bottom:5px}#actions button{padding:6px 11px;font-size:13px}
+}
+@media(max-height:720px){#intro{top:14%}#intro small{display:none}#line{font-size:17px}#clue{font-size:13px}#story{gap:5px}#actor{width:54px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#clue{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}dialog p{overflow-wrap:anywhere}/* Instructions are separate from the display face and the writer's own words.
+   Use installed Korean fonts only, with the platform UI font as fallback. */
+:root {
+  --guide: "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+}
+body :is(.guideCopy, [role="alert"], [role="status"], .error, .private, .portFoot > span,
+  .b6 p, .b6Replace label, .b6Stats span, .markAsk p, .markAsk small,
+  .loomHint, .loomCover > span, .turnHint, .dcNote, .dcEmpty, .rvHint, .lsWarning,
+  .tpHint, .tpInfo, .qlHint, .starPost fieldset > small, .starPost fieldset > p,
+  .tripMenu > p, .guideTip p, .campBody .fine, .campBody .gearNote, .packFine,
+  .mirrorHint, .mirrorNote, .mirrorWarning, .p4Count, .p4Warn, .hvWarn, .meetWarn, .forkWarn) {
+  font-family:var(--guide);
+  letter-spacing:normal;
+}
+body :is(p.guideCopy, small.guideCopy, p.private, p.loomHint, .dcNote, .rvHint,
+  .tpHint, .tpInfo, .starPost fieldset > small, .tripMenu > p, .guideTip p,
+  .campBody .fine, .packFine, .mirrorHint, .mirrorNote, .p4Count,
+  dialog p[role="alert"], dialog p[role="status"]) {
+  font-size:.875rem;
+  line-height:1.7;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+body :is(p.guideCopy,.starPost fieldset > p,.markAsk p){font-size:.9375rem}
+body :is(input,textarea)::placeholder,
+.tp-ideas .tpCaption,.tpGroup > small {
+  font-family:var(--guide);
+  letter-spacing:normal;
+}
+
+/* Pear Sans is reserved for the identity, landscape titles and sky names. */
+.night .portHead h1,.night.exploring h1,.welcome h2,.portWords h2,
+#intro h1,.voyage #intro h1,body:has(.voyage) #title,.liveSky #lsTitle {
+  font-family:var(--display);
+}
+.liveSky #lsTitle{font-weight:420;letter-spacing:.01em}
+.portDate{font-family:var(--guide);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.night .portWords>p{
+  font:400 clamp(17px,1.55vw,24px)/1.68 var(--reading);
+  letter-spacing:normal;
+}
+.night .portWords .portMail{font-family:var(--guide)}
+@media(max-height:560px),(max-width:355px){
+  .night .portWords>p{font-size:16px;line-height:1.45}
+}
+@media(max-height:450px) and (orientation:landscape){
+  .night .portWords>p{font-size:15px}
+}
+
+/* Writing, excerpts and rereading share a typeface. Keep prompts and controls separate. */
+body textarea,.night .paper textarea,dialog .paper textarea,
+.record .excerpt,.letterLeaf p,.postOrigin p,.leafRead details p,.editor details p,
+.distBox :is(.distArticle,.distMore article,.distNote) p,
+.writtenAfter blockquote,.qlAfter blockquote,.lsExplain .lsText {
+  font-family:var(--reading);
+  font-weight:400;
+  letter-spacing:normal;
+}
+.ql #quickBody,.paper #body{font:400 18px/1.8 var(--reading);letter-spacing:normal}
+.ql #quickBody{min-height:max(110px,calc(5.4em + 10px))}
+.ql #quickBody::placeholder,.paper #body::placeholder{font:400 16px/1.6 var(--guide)}
+.ql #qTitle{font:700 23px/1.4 var(--reading);letter-spacing:normal}
+.record .excerpt{font-size:16px;line-height:1.65}
+.writtenSources span{font:400 16px/1.7 var(--reading);letter-spacing:normal}
+.writtenSources span mark{font-weight:700}
+.writtenSky figcaption .writtenName{font:450 18px/1.45 var(--display);letter-spacing:.02em}
+.lsField .lsCluster{font:450 clamp(18px,1.6vw,29px)/1.45 var(--display)}
+.lsStage .lsPick .skyName{font:450 18px/1.4 var(--display);max-width:46vw;letter-spacing:.02em}
+@media(max-width:355px){
+ .lsField .lsCluster,.lsStage .lsPick .skyName{font-size:17px}
+}
+</style></head>
+<body><main id="game"><section id="scene" aria-label="별이 뜬 광야">
+<div id="desert"></div><canvas id="air" aria-hidden="true"></canvas>
+<div id="intro"><small>제 1 장　·　광야의 등불</small><h1>별을 잇는 밤</h1></div>
+<svg id="constellation" aria-hidden="true"></svg><div id="sky"></div><div id="actor" aria-hidden="true"><svg viewBox="0 0 110 118" class="pilgrim" fill="#0b1026">
+ <defs>
+ <linearGradient id="mantle"><stop stop-color="#090d24"/><stop offset=".65" stop-color="#28233b"/><stop offset=".95" stop-color="#713d39"/><stop offset="1" stop-color="#d88649"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#fffcab"/><stop offset=".2" stop-color="#ffa127" stop-opacity=".92"/><stop offset="1" stop-color="#ff7000" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g class="boot b1"><path d="M49 72L58 75 49 100 49 108 53 111 52 113 42 113 42 107Z"/></g>
+ <g class="boot b2"><path d="M55 71L62 72 63 88 66 109 72 112 71 114 58 114 56 93Z"/></g>
+ <g class="coat">
+ <path fill="url(#mantle)" stroke="#dd8b58" stroke-width=".75" d="M43 22Q45 5 57 7Q66 7 68 22L64 31 70 39 64 55 71 90Q65 98 47 94L23 88Q34 72 36 52L40 36 47 30Z"/>
+ <path d="M48 36L35 54 34 68 15 87 44 93 56 83 49 91 59 88 55 49 61 35Z" fill="#0f1731"/>
+ <path d="M44 42L30 75 5 84Q22 85 35 82L46 67Z" fill="#202440"/>
+ <path d="M64 33Q71 37 73 48L83 43 86 48 73 57 62 51" fill="url(#mantle)" stroke="#cc7850" stroke-width=".75"/>
+ <path d="M66 15L69 21 65 28 58 25 60 20Z" fill="#221927"/>
+ <path d="M44 25Q51 30 66 26L67 32 53 37 39 33Z" fill="#c35a2f"/>
+ <path class="scarf" d="M48 29Q35 27 26 33T0 37Q11 42 22 39T43 35Z" fill="#e46f35"/>
+ <g class="lamp"><path d="M82 56Q86 40 90 56" fill="none" stroke="#ffb547" stroke-width="1.5"/>
+ <circle cx="86" cy="60" r="24" fill="url(#halo)"/><path d="M81 55H91V66H81Z" fill="#ffbf4d"/><path d="M83 56H89V65H83Z" fill="#fffde6"/>
+ <path d="M79 55L86 50 93 55ZM80 67H92L90 69H82Z" fill="#9c4b24"/></g></g>
+ </svg></div></section>
+<header><div class="brand"><b>✧</b>알아차림 별자리</div><div class="nav"><button id="album">별지도 0/3</button><button id="help" aria-label="걷는 법">?</button></div></header>
+<section id="story" aria-live="polite"><div id="mark"></div><p id="line"></p><p id="clue"></p><div id="actions"></div></section>
+<footer><button id="home">처음으로</button><span id="hint">예시 기록 · 체험판</span><a href="/Stella/trail/">내 광야 ↗</a></footer>
+</main><dialog id="popup"><div class="row"><h2 id="title"></h2><button id="close" aria-label="닫기">닫기</button></div><div id="content"></div></dialog>
+<script>const paths=[
+  {
+    "title": "기다림",
+    "name": "멈춘 시간",
+    "theme": "하루 기록",
+    "color": "#acd7ff",
+    "stars": [
+      1,
+      2,
+      3,
+      9
+    ],
+    "keys": [
+      "기다림",
+      "기다림",
+      "기다림"
+    ],
+    "shape": [
+      26,
+      8,
+      22,
+      11
+    ],
+    "rounds": [
+      [
+        "카페에서 내려놓은 물건에 커피가 남았어요.",
+        [
+          "우산",
+          "장갑",
+          "컵"
+        ],
+        2,
+        "손잡이를 잡고 남은 한 모금을 마셨어요."
+      ],
+      [
+        "말을 멈추고 귀를 기울이면 할 수 있는 일은?",
+        [
+          "듣기",
+          "떠나기",
+          "쉬기"
+        ],
+        0,
+        "귀를 기울이는 일이에요."
+      ],
+      [
+        "누가 먼저 물어봐 주길 바랐어요. 어떤 장면일까요?",
+        [
+          "회의실",
+          "먼저 건넨 말",
+          "부엌"
+        ],
+        1,
+        "대화를 시작해 준 사람이 있었어요."
+      ]
+    ],
+    "ask": "오늘 누구의 말을 조금 더 듣고 싶었나요?",
+    "lines": 1,
+    "entries": [
+      {
+        "entryDate": "2026-12-01",
+        "body": "오늘은 먼저 대답하지 말고 끝까지 들어 보고 싶다."
+      },
+      {
+        "entryDate": "2026-12-01",
+        "body": "카페에서 내가 말을 고르는 동안 친구가 컵을 내려놓고 기다려 줬다."
+      },
+      {
+        "scriptureRef": "약 1:19",
+        "entryDate": "2026-12-01",
+        "body": "듣는다는 말에서 멈췄다. 점심에 내 말을 기다려 준 친구가 떠올랐다."
+      },
+      {
+        "scriptureRef": "눅 24:17",
+        "entryDate": "2026-12-05",
+        "body": "먼저 말을 거는 장면을 두 번 읽었다. 나는 누가 물어봐 주길 기다리고 있나 보다."
+      }
+    ]
+  },
+  {
+    "title": "식탁",
+    "name": "나눠진 몫",
+    "theme": "감사일기",
+    "color": "#ffda92",
+    "stars": [
+      12,
+      14,
+      15,
+      21
+    ],
+    "keys": [
+      "식탁",
+      "식탁",
+      "쉼"
+    ],
+    "shape": [
+      9,
+      25,
+      19,
+      27
+    ],
+    "rounds": [
+      [
+        "접시가 쌓였어요. 어떤 일을 부탁했을까요?",
+        [
+          "설거지",
+          "장보기",
+          "전화하기"
+        ],
+        0,
+        "밥을 먹고 난 그릇들이 남아 있어요."
+      ],
+      [
+        "부엌 수도꼭지를 틀자 들려온 소리는?",
+        [
+          "발소리",
+          "물소리",
+          "기차 소리"
+        ],
+        1,
+        "부엌에서 누군가 수도꼭지를 열었어요."
+      ],
+      [
+        "아무 약속이 없는 아침과 닮은 별은?",
+        [
+          "바쁜 회의",
+          "첫 기차",
+          "빈 일정"
+        ],
+        2,
+        "달력에 적힌 것이 하나도 없었어요."
+      ]
+    ],
+    "ask": "오늘 누가 내 몫을 조금 나누어 주었나요?",
+    "lines": 2,
+    "entries": [
+      {
+        "entryDate": "2026-12-08",
+        "body": "내 몫의 국을 따로 덜어 둔 사람에게 고맙다는 말을 못 했다."
+      },
+      {
+        "entryDate": "2026-12-11",
+        "body": "식탁에서 오늘은 설거지를 부탁했다. 그 말 한마디가 오래 걸렸다."
+      },
+      {
+        "entryDate": "2026-12-11",
+        "body": "수돗물 소리가 들리는 동안 나는 소파에 기대 쉬었다."
+      },
+      {
+        "entryDate": "2026-12-21",
+        "body": "아무 계획이 없는 아침이 낯설었다."
+      }
+    ]
+  },
+  {
+    "title": "물음",
+    "name": "길 위의 질문",
+    "theme": "말씀 묵상",
+    "color": "#a5ead8",
+    "stars": [
+      6,
+      9,
+      13,
+      19
+    ],
+    "keys": [
+      "질문",
+      "질문",
+      "질문"
+    ],
+    "shape": [
+      18,
+      7,
+      14,
+      29
+    ],
+    "rounds": [
+      [
+        "방금 읽은 본문을 한 번 더 펼쳐 보세요.",
+        [
+          "시 23:1",
+          "눅 24:17",
+          "요 1:1"
+        ],
+        1,
+        "처음 머문 누가복음의 장절을 따라가세요."
+      ],
+      [
+        "기다리던 내 차례가 왔어요. 대화를 이으려면?",
+        [
+          "잠자기",
+          "돌아서기",
+          "말하기"
+        ],
+        2,
+        "듣는 것과 함께 대화를 이루는 행동이에요."
+      ],
+      [
+        "답을 찾지 못해 물음표를 붙여 둔 것은?",
+        [
+          "질문",
+          "정답",
+          "약속"
+        ],
+        0,
+        "답을 찾지 않아도 품을 수 있는 것이에요."
+      ]
+    ],
+    "ask": "아직 답이 없어도 간직하고 싶은 물음이 있나요?",
+    "lines": 3,
+    "entries": [
+      {
+        "scriptureRef": "눅 24:17",
+        "entryDate": "2026-12-03",
+        "body": "길 위에서 질문을 받은 두 사람은 왜 그때 걸음을 멈췄을까?"
+      },
+      {
+        "scriptureRef": "눅 24:17",
+        "entryDate": "2026-12-05",
+        "body": "먼저 말을 거는 장면을 두 번 읽었다. 나는 누가 물어봐 주길 기다리고 있나 보다."
+      },
+      {
+        "scriptureRef": "야고보서 1:19",
+        "entryDate": "2026-12-09",
+        "body": "기다려야 하는 때와 말해야 하는 때를 어떻게 구별할까?"
+      },
+      {
+        "entryDate": "2026-12-16",
+        "body": "읽고도 질문만 남았다. 오늘은 그 질문을 그대로 두고 싶다."
+      }
+    ]
+  }
+];
+'use strict'
+const $=id=>document.getElementById(id),sky=$('sky'),ctx=$('air').getContext('2d'),svg=$('constellation')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,key='awareness.trail.v1'
+let memory=true,busy=false,x=.49,W,H,goal=.49,burst=[],steps=[],glow=null,raf=0
+const data={route:-1,step:0,found:[],notes:{},lane:1,progress:[0,0,0]}
+try{
+ const s=JSON.parse(sessionStorage.getItem(key)||'null')
+ if(s&&[-1,0,1,2].includes(s.route)&&[0,1,2,3].includes(s.step)&&Array.isArray(s.found)&&[0,1,2].includes(s.lane)){
+  Object.assign(data,{route:s.route,step:s.step,lane:s.lane,found:[...new Set(s.found.filter(n=>paths[n]&&Number.isInteger(n)))]})
+  data.progress=data.progress.map((v,i)=>[1,2].includes(s.progress?.[i])?s.progress[i]:0)
+  for(const i of data.found)if(typeof s.notes?.[i]==='string')data.notes[i]=s.notes[i].slice(0,140)
+ }
+}catch{memory=false}
+function persist(){
+ try{sessionStorage.setItem(key,JSON.stringify(data))}
+ catch{memory=false;$('hint').textContent='새로고침 시 초기화'}
+}
+const lanes=[.175,.5,.825],heights=[.431,.342,.425],game=$('game')
+x=lanes[data.lane]
+function foot(v){
+ const crest=[.757,.755,.761,.773,.788,.798,.809,.82,.829,.837,.845,.851,.855,.857,.857,.856,.85]
+ const a=W<=700?Math.max(W,H*1672/941):W
+ const k=Math.min(15.99,Math.max(0,(W*v+(a-W)*.54)/a*16)),j=Math.floor(k)
+ return crest[j]+(k-j)*(crest[j+1]-crest[j])
+}
+function position(){
+ const a=$('actor');a.style.left=x*100+'%';a.style.top=foot(x)*100+'%'
+}
+function resize(){
+ W=sky.clientWidth;H=sky.clientHeight
+ const d=Math.min(devicePixelRatio||1,2)
+ $('air').width=W*d;$('air').height=H*d;ctx.setTransform(d,0,0,d,0,0)
+ position();chart();paint(performance.now())
+}
+function paint(t){
+ ctx.clearRect(0,0,W,H)
+ if(!reduce)for(let i=0;i<94;i++){
+  const light=(1+Math.sin(i*15+t*.0014))*.34
+  ctx.fillStyle='rgba(255,233,190,'+light+')'
+  ctx.beginPath();ctx.arc(W*((i*.618)%1),H*((i*.414)%1)*.565,.45+i%4*.24,0,7);ctx.fill()
+ }
+ for(let i=0;i<steps.length;i++){
+  const s=steps[i];ctx.fillStyle='rgba(255,220,139,'+(.16+.74*i/steps.length)+')';ctx.beginPath()
+  ctx.ellipse(s*W,H*foot(s)+3+i%2*3,2.6,1.25,.12,0,7);ctx.fill()
+ }
+ if(glow){
+  const m=glow,elapsed=(t-m.t)/620
+  if(elapsed>=0&&elapsed<1){
+   const v=1-elapsed,xx=(1-v)*m.x+v*m.u+Math.sin(elapsed*3.14)*28,yy=(1-v)*m.y+v*m.v
+   ctx.fillStyle='#fff6b8';ctx.shadowBlur=15;ctx.shadowColor='#ffad58';ctx.beginPath();ctx.arc(xx,yy,4,0,7);ctx.fill();ctx.shadowBlur=0
+  }
+ }
+ burst=burst.filter(p=>t-p.t<920)
+ for(const p of burst){
+  const h=(t-p.t)/920;if(h<0)continue
+  ctx.fillStyle='rgba(255,229,154,'+(1-h)+')'
+  ctx.beginPath();ctx.arc(p.x+Math.cos(p.a)*h*p.speed,p.y+Math.sin(p.a)*h*p.speed+32*h*h,2*(1-h),0,7);ctx.fill()
+ }
+}
+function loop(t){paint(t);if(!reduce)raf=requestAnimationFrame(loop)}
+function flare(xx,yy){
+ if(reduce)return
+ for(let i=0;i<42;i++)burst.push({x:xx,y:yy,a:i*2.4,speed:30+(i*37)%88,t:performance.now()})
+}
+function chart(){
+ if(!W)return
+ svg.replaceChildren()
+ const r=paths[data.route]
+ if(!r)return
+ const final=data.step===3
+ const shape=r.shape.map((v,i)=>[W*(.16+.225*i),H*((final?.28:.14)+v*(final?.007:.0036))])
+ function add(tag,attributes){
+  const elt=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const k of Object.keys(attributes))elt.setAttribute(k,attributes[k])
+  svg.append(elt);return elt
+ }
+ const n=data.step+1
+ add('polyline',{points:shape.join(' '),stroke:r.color,opacity:'.35','stroke-dasharray':'4 7',fill:'none'})
+ add('polyline',{points:shape.slice(0,n).join(' '),stroke:r.color,'stroke-dasharray':'.45 5','stroke-linecap':'round','stroke-width':final?2:1.35,fill:'none'})
+ shape.forEach(([cx,cy],i)=>{
+  add('circle',{cx,cy,r:i<n?(final?7:4):3,stroke:r.color,fill:i<n?'#fff':'none',opacity:i<n?1:.52,style:'filter:drop-shadow(0px 0px 6px '+r.color+')'})
+  if(final){
+   const h=add('text',{x:cx,y:cy+33,fill:'#fff4d5','font-size':13,'text-anchor':'middle'})
+   h.textContent=r.entries[i].entryDate.slice(5).replace('-','.')
+  }
+ })
+ if(final&&data.notes[data.route])add('path',{d:'M'+W*.5+' '+H*.177+'l4 11 11 4-11 4-4 11-4-11-11-4 11-4z',fill:'#ffdb86',style:'filter:drop-shadow(0 0 7px gold)'})
+}
+function button(parent,label,fn,cls=''){
+ const b=document.createElement('button');b.textContent=label;b.className=cls
+ b.onclick=()=>{if(!busy)fn()};parent.append(b);return b
+}
+function star(i,label,sub,tone){
+ const b=button(sky,'',()=>walk(i),'star')
+ b.setAttribute('aria-label',label);b.style.left=lanes[i]*100+'%'
+ b.style.top=(data.route<0?[.445,.369,.435][i]:heights[i])*100+'%'
+ b.style.setProperty('--tone',tone)
+ b.innerHTML='<svg viewBox="-40 -40 80 80" aria-hidden="true"><circle class="ring" stroke="currentColor" r="34" fill="none" stroke-dasharray="1 6 25 4" opacity=".66"/><circle r="26" stroke="currentColor" opacity=".22" fill="none"/><path class="core" fill="currentColor" d="M0 -34Q3 -3 24 0Q3 3 0 34Q-3 3 -24 0Q-3 -3 0 -34"/><circle r="4" fill="white"/></svg><strong></strong><span class="sub"></span>'
+ b.querySelector('strong').textContent=label;b.querySelector('.sub').textContent=sub
+}
+function render(){
+ const r=paths[data.route],s=data.step
+ sky.replaceChildren();$('actions').replaceChildren();$('intro').hidden=!!r
+ game.style.setProperty('--accent',r?.color||'#ffdb93')
+ $('album').textContent='별지도 '+data.found.length+'/3'
+ $('home').textContent=r?'← 갈림길':'걷는 법'
+ $('hint').textContent=memory?'가상 기록 · 체험판':'새로고침 시 초기화'
+ if(!r){
+  paths.forEach((p,i)=>star(i,p.title,(data.found.includes(i)?'✓ ':data.progress[i]?'↻ ':'')+p.theme,p.color))
+  $('mark').textContent=data.found.length===3?'✦ 광야의 길잡이 ✦':data.found.length||data.progress.some(Boolean)?'다시 만난 갈림길':'첫 번째 발걸음'
+  $('line').textContent=data.found.length===3?'세 별자리를 모두 찾았어요.':'어느 별을 따라 걸을까요?'
+  $('clue').textContent='빛나는 별 하나를 누르면 등불을 든 여행자가 그쪽으로 걸어갑니다.'
+ }else{
+  const row=r.entries[s]
+  $('mark').textContent=r.name+'　✧　'+(s+1)+' / 4　·　'+row.entryDate.slice(5).replace('-','.')+(row.scriptureRef?'　'+row.scriptureRef:'')
+  $('line').textContent='“'+row.body+'”'
+  if(s<3){
+   const [q,options,answer,hint]=r.rounds[s]
+   options.forEach((word,i)=>star(i,word,'',r.color))
+   $('clue').textContent=q
+   button($('actions'),'단서 보기',()=>{$('clue').textContent=hint;sky.children[answer].querySelector('.ring').style.strokeWidth=3})
+   button($('actions'),'지나온 별',()=>story(data.route))
+  }else{
+   $('mark').textContent=data.found.length===3?'✦ 광야의 길잡이　·　세 별자리 완성':'✦ '+r.name+' 별자리 완성　·　'+data.found.length+' / 3'
+   $('clue').textContent=data.notes[data.route]?'나의 별　'+data.notes[data.route]:r.ask
+   button($('actions'),data.notes[data.route]?'내 별 보기':'내 별 더하기',note,'lit')
+   button($('actions'),'네 별 다시 읽기',()=>story(data.route))
+   button($('actions'),'다른 길',home)
+  }
+ }
+ chart();persist()
+}
+function walk(i){
+ if(busy||!sky.children[i])return
+ busy=true;goal=lanes[i]
+ const b=sky.children[i],start=x,dist=Math.abs(start-goal),ms=reduce?0:Math.min(1750,350+dist*2050),t0=performance.now()
+ const actor=$('actor');actor.style.setProperty('--dir',goal<start?'-1':'1')
+ if(dist>.005)actor.classList.add('walking')
+ let last=x
+ const frame=t=>{
+  const f=ms?Math.min(1,(t-t0)/ms):1
+  x=start+(goal-start)*f*f*(3-2*f)
+  if(Math.abs(last-x)*W>13){steps.push(x);steps=steps.slice(-40);last=x}
+  position()
+  if(f<1){requestAnimationFrame(frame);return}
+  actor.classList.remove('walking');data.lane=i
+  const r=paths[data.route],s=data.step
+  if(r&&r.rounds[s][2]!==i){
+   b.classList.add('miss');$('clue').textContent='바람에 가려진 단서　·　'+r.rounds[s][3]
+   busy=false;persist();return
+  }
+  const rect=b.querySelector('svg').getBoundingClientRect(),xx=rect.x+rect.width/2,yy=rect.y+rect.height/2
+  const lamp=actor.querySelector('.lamp').getBoundingClientRect()
+  glow={u:lamp.x+lamp.width/2,v:lamp.y+lamp.height/2,x:xx,y:yy,t:performance.now()}
+  setTimeout(()=>{
+   b.classList.add('found');flare(xx,yy)
+   if(!r){data.route=i;data.step=data.progress[i]}
+   else data.step++
+   data.progress[data.route]=data.step%3
+   if(data.step===3&&!data.found.includes(data.route))data.found.push(data.route)
+   busy=false;render()
+   if(data.step===3&&data.found.length===3){
+    for(const [j,r] of paths.entries())setTimeout(()=>{if(data.step===3)flare(W*lanes[j],H*.32)},j*270)
+   }
+  },reduce?0:595)
+ }
+ frame(t0)
+}
+function home(){if(busy)return;data.route=-1;data.step=0;render()}
+const pop=$('popup'),content=$('content')
+function modal(title){$('title').textContent=title;content.replaceChildren();if(!pop.open)pop.showModal()}
+function para(t){const p=document.createElement('p');p.textContent=t;content.append(p)}
+function story(i){
+ const r=paths[i],n=data.found.includes(i)?4:data.step+1
+ modal(r.name)
+ for(let j=0;j<n;j++){
+  const row=r.entries[j]
+  if(j)para('✦  #'+r.keys[j-1]+' 주제로 이어진 다음 별')
+  para(row.entryDate.slice(5).replace('-','.')+'　'+row.body)
+ }
+ if(data.notes[i])para('나의 별 · '+data.notes[i])
+ button(content,'하늘로 돌아가기',()=>pop.close(),'lit')
+}
+function note(){
+ const i=data.route,r=paths[i]
+ modal('나의 별 하나');para(r.ask)
+ const input=document.createElement('input');input.maxLength=140;input.placeholder='내 말로 한 줄만 남겨 보세요.';input.value=data.notes[i]||'';input.setAttribute('aria-label','내 문장');content.append(input)
+ para('이 별은 체험용입니다. 이 탭에만 남고 개인 기록장에는 저장되지 않아요.')
+ const b=button(content,'별 띄우기',()=>{
+  const val=input.value.trim();if(!val)return input.focus()
+  data.notes[i]=val;pop.close();render();flare(W*.5,H*.177+15)
+ },'lit')
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)b.click()}
+ if(data.notes[i])button(content,'이 문장 지우기',()=>{delete data.notes[i];pop.close();render()})
+ input.focus()
+}
+function guide(){
+ modal('걷는 법');para('세 갈래 중 마음에 드는 별을 눌러 출발하세요. 밤하늘의 단서와 어울리는 말을 찾으면 별 하나가 더 켜집니다.')
+ para('다른 곳에 도착하면 새로운 힌트가 보입니다. 갈림길로 돌아가도 완성한 별자리는 남아요.')
+ para('화면의 별을 누르거나 숫자 1 · 2 · 3으로 왼쪽, 가운데, 오른쪽 별을 고르세요. 화살표로 별을 고르고 Enter로 걸어갈 수도 있어요.')
+ para('이 이야기는 가상 기록입니다. 체험 진행은 이 탭에만 남아요. 개인 기록장은 따로 열립니다.')
+ button(content,'계속 걷기',()=>pop.close(),'lit')
+}
+$('album').onclick=()=>{
+ if(busy)return
+ modal('나의 별지도')
+ paths.forEach((r,i)=>button(content,(data.found.includes(i)?'✦　':'✧　')+r.name+'　·　'+(data.found.includes(i)?'다시 읽기':data.route===i?'계속 걷기':'길 찾기'),()=>{
+  if(data.found.includes(i))story(i)
+  else{pop.close();if(data.route!==i){home();walk(i)}}
+ },'entry'))
+ if(data.found.length===3)para('✦ 광야의 길잡이　·　기다림과 물음이 만나는 12월 5일의 별을 두 이야기에서 찾아보세요.')
+ else para('길마다 네 개의 별이 이어집니다. 모두 찾으면 세 개의 별자리가 남습니다.')
+}
+$('close').onclick=()=>pop.close()
+$('home').onclick=()=>{if(!busy)data.route===-1?guide():home()}
+$('help').onclick=()=>{if(!busy)guide()}
+window.addEventListener('keydown',e=>{
+ if(pop.open||busy||e.altKey||e.ctrlKey||e.metaKey||!sky.children.length)return
+ if(['1','2','3'].includes(e.key))walk(+e.key-1)
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  const i=Array.from(sky.children).indexOf(document.activeElement)
+  sky.children[i===-1?1:(i+(e.key==='ArrowLeft'?2:1))%3].focus()
+ }
+})
+window.addEventListener('resize',resize)
+resize();render();if(!reduce)raf=requestAnimationFrame(loop)
+</script><template id="pear-sans-license">페어산스 (Pear Sans) — 라이선스
+
+Pear Type Foundry, 2026
+저작권자: 이희배 (Lee Heebae), ppearwayy@gmail.com
+
+
+[ 한글 안내 ]
+
+페어산스의 지적 재산권은 페어 타입 파운드리(이희배)에 있습니다.
+페어산스는 개인 및 기업 사용자를 포함한 모든 사용자에게 무료로
+제공되며, 자유롭게 사용·수정·재배포하실 수 있습니다.
+
+단, 글꼴 파일 자체를 유료로 판매하는 것은 금지합니다. 페어산스는
+본 저작권 안내와 라이선스 전문을 포함하여 다른 소프트웨어와 번들하거나
+재배포할 수 있습니다. 라이선스 전문을 포함하기 어려운 경우에는 출처
+표기를 권장합니다.
+  예) 이 페이지에는 페어 타입 파운드리의 페어산스가 적용되어 있습니다.
+
+원본 소스 파일은 https://github.com/pearway/pear-sans 에서 받으실 수
+있습니다.
+
+
+[ 홍보 활용 ]
+
+페어산스로 만든 인쇄물, 광고물, 온라인 콘텐츠의 이미지는 페어 타입
+파운드리 홍보에 소개하거나 활용될 수 있습니다. 원치 않으시면 언제든
+ppearwayy@gmail.com 으로 요청하실 수 있습니다.
+
+
+[ 문의 ]
+
+  이메일   ppearwayy@gmail.com
+  인스타   @thisispearway
+  웹사이트  https://peartype.kr
+
+
+본 폰트 소프트웨어는 SIL 오픈 폰트 라이선스 버전 1.1에 따라 라이선스됩니다.
+전문은 아래에 포함되어 있으며, FAQ와 함께 https://openfontlicense.org
+에서도 확인하실 수 있습니다.
+
+
+-----------------------------------------------------------
+Copyright 2026 The Pear Sans Project Authors
+(https://github.com/pearway/pear-sans)
+
+This Font Software is licensed under the SIL Open Font License,
+Version 1.1. This license is copied below, and is also available
+with a FAQ at: https://openfontlicense.org
+-----------------------------------------------------------
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply to
+any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components
+as distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to
+a new environment.
+
+"Author" refers to any designer, engineer, programmer, technical writer
+or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components, in
+Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or in
+the appropriate machine-readable metadata fields within text or binary
+files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the
+corresponding Copyright Holder. This restriction only applies to the
+primary font name as presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any Modified
+Version, except to acknowledge the contribution(s) of the Copyright
+Holder(s) and the Author(s) or with their explicit written permission.
+
+5) The Font Software, modified or unmodified, in part or in whole, must
+be distributed entirely under this license, and must not be distributed
+under any other license. The requirement for fonts to remain under this
+license does not apply to any document created using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</template><template id="gowun-batang-license">Copyright 2021 The Gowun Batang Project Authors (https://github.com/yangheeryu/Gowun-Batang)
+
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</template></body></html>
