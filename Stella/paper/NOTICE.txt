@@ -1,0 +1,18 @@
+PP-OCRv6_det_small.onnx: a text detection model of PaddleOCR
+(https://github.com/PaddlePaddle/PaddleOCR), Copyright (c) PaddlePaddle Authors, in the ONNX
+conversion published by the RapidOCR project (https://github.com/RapidAI/RapidOCR), Copyright
+RapidAI. Both are licensed under the Apache License, Version 2.0 (LICENSE). The file is unchanged.
+korean_PP-OCRv5_rec_mobile.onnx: a text recognition model of PaddleOCR
+(https://github.com/PaddlePaddle/PaddleOCR), Copyright (c) PaddlePaddle Authors, in the ONNX
+conversion published by the RapidOCR project (https://github.com/RapidAI/RapidOCR), Copyright
+RapidAI. Both are licensed under the Apache License, Version 2.0 (LICENSE). The file is unchanged.
+
+The model files above are distributed here in lossless gzip containers as detect.bin
+(@deepailab/ocr-detector 3.10.0) and korean.bin (@deepailab/ocr-recognizer-ko 3.10.0).
+The downloaded model weights are unmodified. See LICENSE-PaddleOCR.txt.
+
+ONNX Runtime Web 1.23.2, Copyright (c) Microsoft Corporation. All rights reserved.
+runtime.js, module.js and engine.bin (gzipped WASM). See LICENSE-ONNX.txt.
+https://github.com/microsoft/onnxruntime
+
+The built-in fictional note was typeset with Nanum Pen Script (SIL OFL, LICENSE-SAMPLE.txt).
