@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; connect-src https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; img-src data: https://accounts.google.com; base-uri 'none'; form-action 'none'">
+<title>Google 계정 연결 · 알아차림 별자리</title>
+<style>body{color:#e0e8f9;background:radial-gradient(ellipse at 70% 0%,#223056,#060d22 75%) fixed;font:16px/1.8 system-ui;margin:10vh auto;padding:1.5rem;max-width:25rem}small,h1{color:#ffe0a2}h1{font:1.65rem serif}button{background:#fff;color:#16203c;border:0;border-radius:.7rem;font:inherit;padding:.7rem;width:100%}button:disabled{opacity:.65}a{color:#fee2a5;font-size:14px}</style></head>
+<body><small>✧　알아차림 별자리</small><h1>이전 별자리 사본 찾기</h1>
+<p>이전 별자리 서비스에 사용한 계정을 선택하세요. 예전 로그인 화면에 Coach Workspace가 표시될 수 있습니다. 이전 별자리 사본만 조회하고 내려받습니다.</p>
+<button disabled>Google 계정 선택</button><p role="status">연결을 준비하고 있어요.</p>
+<a href="/Stella/privacy.html" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>
+<script>
+const id='327785243879-rc2msbakvu5rj3vdujmjhda0opriussa.apps.googleusercontent.com',nonce=location.hash.slice(1),button=document.querySelector('button'),note=document.querySelector('[role=status]')
+history.replaceState(null,'',location.pathname)
+function start(){
+ if(!/^[a-f0-9-]{36}$/.test(nonce)||!id){note.textContent='원래 창에서 연결을 시작해 주세요.';return}
+ const channel=new BroadcastChannel('stella-recovery-'+nonce)
+ const scope='https://www.googleapis.com/auth/drive.appdata'
+ const finish=token=>{channel.postMessage({nonce,token});channel.close();note.textContent='원래 창으로 돌아가 주세요.';window.close()}
+ const js=document.createElement('script')
+ js.onerror=()=>finish(null)
+ js.onload=()=>{
+  const oauth=google.accounts.oauth2
+  const client=oauth.initTokenClient({client_id:id,scope:'openid email '+scope,include_granted_scopes:false,prompt:'select_account',
+   callback:r=>finish(!r.error&&oauth.hasGrantedAllScopes(r,scope)?r.access_token:null),error_callback:()=>finish(null)})
+  button.disabled=false;note.textContent=''
+  button.onclick=()=>{button.disabled=true;client.requestAccessToken()}
+ }
+ document.head.append(js);js.src='https://accounts.google.com/gsi/client'
+ window.addEventListener('pagehide',()=>{try{channel.postMessage({nonce})}catch{}})
+}
+start()
+</script></body></html>
