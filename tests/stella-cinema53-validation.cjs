@@ -27,7 +27,7 @@ async function verify(engine,device){
  const perf=await p.evaluate(()=>window.__cinFrames.slice());
  const elapsed=(perf.at(-1)-perf[0])/1000, fps=(perf.length-1)/elapsed;
  console.log('FRAME_METRICS',device,JSON.stringify({frames:perf.length,seconds:elapsed,fps:Math.round(fps*10)/10}));
- assert.ok(perf.length>=75,'low frame count');
+ assert.ok(perf.length>=150 && fps>=12,'low frame count');
  await p.waitForTimeout(450);assert.equal((await p.evaluate(()=>window.__cinFrames.length)),perf.length,'animation kept drawing after finish');
  // All stars are illustrative. Create exactly one real note using the UI.
  await p.getByRole('button',{name:'첫 번째 별 기록하기',exact:true}).click();
