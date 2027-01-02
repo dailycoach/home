@@ -5,7 +5,8 @@ async function fresh(page){
  await page.goto(url,{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>window.StellaInstall&&document.querySelector('#root')?.childElementCount>0);
  const later=page.getByRole('button',{name:'먼저 둘러보기',exact:true});
- if(await later.isVisible())await later.click();
+ await later.waitFor({state:'visible',timeout:3000}).catch(()=>{});
+ if(await later.isVisible()){await later.click();await page.locator('dialog.welcome49[open]').waitFor({state:'hidden',timeout:10000})}
 }
 async function run(engine,device,mobile){
  const b=await engine.launch({headless:true});
