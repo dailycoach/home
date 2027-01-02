@@ -27,7 +27,7 @@ async function verify(engine,device){
   console.log('UNKNOWN',req.method(),u.pathname);return out({},404)
  }
  async function open(account,note){
-  const context=await browser.newContext({...devices[device],reducedMotion:'reduce'});
+  const context=await browser.newContext({...devices[device],reducedMotion:'reduce',serviceWorkers:'block'});
   await context.addInitScript(account=>{window.open=url=>{const nonce=url.split('#')[1],ch=new BroadcastChannel('stella-login-'+nonce);setTimeout(()=>{ch.postMessage({nonce,token:account});ch.close()},50);return null}},account);
   // WebKit's Playwright route does not expose a Blob-backed request body.
   // Read the exact multipart Blob before transmission; verify the same bytes in the mock.
@@ -75,6 +75,11 @@ async function verify(engine,device){
   await page.goto(url,{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'기록장',exact:true}).click({timeout:15000});await page.getByText(note,{exact:false}).first().waitFor({timeout:10000})
  }
  try{
+  const manifest=await (await fetch(url+'manifest.webmanifest')).json();assert.equal(manifest.start_url,'/Stella/');assert.equal(manifest.scope,'/Stella/');assert.equal(manifest.display,'standalone');
+  for(const icon of manifest.icons)assert.equal((await fetch(new URL(icon.src,url))).status,200);
+  const worker=await browser.newContext({...devices[device],reducedMotion:'reduce'});const workerPage=await worker.newPage();await workerPage.goto(url,{waitUntil:'domcontentloaded'});
+  const workerScope=await workerPage.evaluate(async()=>{return await Promise.race([navigator.serviceWorker.ready.then(r=>r.scope),new Promise(r=>setTimeout(()=>r('TIMEOUT'),15000))])});
+  assert.ok(workerScope.endsWith('/Stella/'),workerScope);console.log('PASS',device,'manifest/icons and service worker scope');await worker.close();
   const note='QA 별 기록 — 원본 유지',legacy='QA 암호 백업 — 변경 금지';
   let a=await open('userA',note);
   await login(a.page);assert.equal(await a.page.locator('.stBody input[type=password]').count(),0);await a.page.screenshot({path:'cinema53-screens/'+device.replace(' ','-')+'-account.png'});
