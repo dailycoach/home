@@ -9,7 +9,7 @@ async function opened(page){await page.goto(url,{waitUntil:'domcontentloaded'});
 async function verify(engine,device){
  const b=await engine.launch({headless:true});
  const c=await b.newContext({...devices[device]});
- await c.addInitScript(()=>{window.__cinFrames=[];const old=CanvasRenderingContext2D.prototype.clearRect;CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.closest('.cinSky53'))window.__cinFrames.push(performance.now());return old.apply(this,args)}});
+ await c.addInitScript(()=>{window.__cinFrames=[];window.__cinTransition=[];const capture=()=>{for(const [key,el] of [['fade-out',document.querySelector('.cinLeaving54')],['handoff',document.querySelector('html[data-stella-cinema-handoff="1"]')],['record',document.querySelector('dialog.ql[open] #quickBody')]])if(el&&!window.__cinTransition.includes(key))window.__cinTransition.push(key)};new MutationObserver(capture).observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['class','open','data-stella-cinema-handoff']});const old=CanvasRenderingContext2D.prototype.clearRect;CanvasRenderingContext2D.prototype.clearRect=function(...args){if(this.canvas.closest('.cinSky53'))window.__cinFrames.push(performance.now());return old.apply(this,args)}});
  const p=await c.newPage(), errors=[];p.on('pageerror',e=>errors.push(String(e)));
  const prefix=device.replace(/\s/g,'-');
  await opened(p);
@@ -23,7 +23,7 @@ async function verify(engine,device){
   await p.screenshot({path:'cinema53-screens/'+prefix+'-'+j+'.png'});
   console.log('STAGE',device,j,dims.w,dims.h);
  }
- if(composite){assert.equal(await p.locator('.cinComposed53 canvas').count(),4);assert.ok(opacities[0][3]<.05&&opacities[3][3]>.98,'compositor did not reveal final galaxy');assert.ok(new Set(opacities.map(x=>JSON.stringify(x))).size>=3,'compositor timeline did not progress');console.log('COMPOSITOR_METRICS',device,JSON.stringify(opacities));}else assert.ok(new Set(imgs).size>=3,'canvas did not change across stages');
+ if(composite){assert.equal(await p.locator('.cinComposed53 canvas').count(),8);assert.ok(opacities[0][7]<.05&&opacities[3][7]>.98,'compositor did not reveal final galaxy');assert.ok(new Set(opacities.map(x=>JSON.stringify(x))).size>=3,'compositor timeline did not progress');console.log('COMPOSITOR_METRICS',device,JSON.stringify(opacities));}else assert.ok(new Set(imgs).size>=3,'canvas did not change across stages');
  const perf=await p.evaluate(()=>window.__cinFrames.slice());
  const elapsed=(perf.at(-1)-perf[0])/1000, fps=(perf.length-1)/elapsed;
  console.log('FRAME_METRICS',device,JSON.stringify({frames:perf.length,seconds:elapsed,fps:Math.round(fps*10)/10}));
@@ -32,6 +32,7 @@ async function verify(engine,device){
  // All stars are illustrative. Create exactly one real note using the UI.
  await p.getByRole('button',{name:'첫 번째 별 기록하기',exact:true}).click();
  await p.locator('#quickBody').waitFor({state:'visible',timeout:10000});
+ assert.equal(await p.locator(cin).count(),0); const transition=await p.evaluate(()=>window.__cinTransition.slice());assert.deepEqual(transition,['fade-out','handoff','record']);console.log('HANDOFF',device,JSON.stringify(transition));await p.screenshot({path:'cinema53-screens/'+prefix+'-record.png'});
  const note='STELLA cinema53 regression #검수 '+prefix;
  await p.locator('#quickBody').fill(note);
  await p.getByRole('button',{name:'별로 남기기',exact:true}).click();
@@ -51,6 +52,7 @@ async function verify(engine,device){
  await p.locator(cin).waitFor();
  await p.getByRole('button',{name:'건너뛰기',exact:true}).click();
  await p.getByRole('heading',{name:titles[3],exact:true}).waitFor();
+ await p.getByRole('button',{name:'한 줄 기록하기',exact:true}).waitFor({state:'visible'});
  await p.getByRole('button',{name:'먼저 둘러보기',exact:true}).click();
  await p.reload({waitUntil:'domcontentloaded'});
  await p.getByRole('button',{name:'기록장',exact:true}).click();
