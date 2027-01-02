@@ -13,22 +13,22 @@ async function verify(engine,device){
  const p=await c.newPage(), errors=[];p.on('pageerror',e=>errors.push(String(e)));
  const prefix=device.replace(/\s/g,'-');
  await opened(p);
- let imgs=[];
+ let imgs=[],composite=device==='iPhone 13',opacities=[];if(composite)await p.locator('.cinComposed53').waitFor({state:'attached',timeout:5000});
  for(let j=0;j<titles.length;j++){
   await p.getByRole('heading',{name:titles[j],exact:true}).waitFor({state:'visible',timeout:16000});
   if(j>0)await p.waitForTimeout(j===3?3400:250);else await p.waitForTimeout(1100);
-  const dims=await p.locator('.cinSky53 canvas').evaluate(el=>({w:el.width,h:el.height,cw:el.clientWidth,ch:el.clientHeight,data:el.toDataURL().slice(0,15000)}));
+  const dims=await p.locator('.cinSky53 > canvas').evaluate(el=>({w:el.width,h:el.height,cw:el.clientWidth,ch:el.clientHeight,data:el.toDataURL().slice(0,15000)}));
   assert.ok(dims.w>0&&dims.h>0&&dims.cw>0&&dims.ch>0);assert.ok(dims.w/dims.cw<=1.26);
-  imgs.push(dims.data);
+  if(composite){opacities.push(await p.locator('.cinComposed53').evaluate(el=>Array.from(el.querySelectorAll('canvas')).map(x=>Number(getComputedStyle(x).opacity))));}else imgs.push(dims.data);
   await p.screenshot({path:'cinema53-screens/'+prefix+'-'+j+'.png'});
   console.log('STAGE',device,j,dims.w,dims.h);
  }
- assert.ok(new Set(imgs).size>=3,'canvas did not change across stages');
+ if(composite){assert.equal(await p.locator('.cinComposed53 canvas').count(),4);assert.ok(opacities[0][3]<.05&&opacities[3][3]>.98,'compositor did not reveal final galaxy');assert.ok(new Set(opacities.map(x=>JSON.stringify(x))).size>=3,'compositor timeline did not progress');console.log('COMPOSITOR_METRICS',device,JSON.stringify(opacities));}else assert.ok(new Set(imgs).size>=3,'canvas did not change across stages');
  const perf=await p.evaluate(()=>window.__cinFrames.slice());
  const elapsed=(perf.at(-1)-perf[0])/1000, fps=(perf.length-1)/elapsed;
  console.log('FRAME_METRICS',device,JSON.stringify({frames:perf.length,seconds:elapsed,fps:Math.round(fps*10)/10}));
- assert.ok(perf.length>=150 && fps>=12,'low frame count');
- await p.waitForTimeout(450);assert.equal((await p.evaluate(()=>window.__cinFrames.length)),perf.length,'animation kept drawing after finish');
+ if(composite)assert.ok(perf.length<=12,'composite path repeatedly rendered');else assert.ok(perf.length>=150 && fps>=12,'low frame count');
+ await p.waitForTimeout(450);assert.equal((await p.evaluate(()=>window.__cinFrames.length)),perf.length,'animation kept drawing after finish');if(composite)assert.equal(await p.locator('.cinFinal53').count(),1);
  // All stars are illustrative. Create exactly one real note using the UI.
  await p.getByRole('button',{name:'첫 번째 별 기록하기',exact:true}).click();
  await p.locator('#quickBody').waitFor({state:'visible',timeout:10000});
