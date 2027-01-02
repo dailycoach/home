@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const root='http://127.0.0.1:8765', url=root+'/Stella/';
 async function fresh(page){
  await page.goto(url,{waitUntil:'domcontentloaded'});
- await page.waitForFunction(()=>window.StellaInstall&&document.querySelector('#root')?.childElementCount>0);
+ await page.locator('#root > *').first().waitFor({state:'attached',timeout:15000});
  const later=page.getByRole('button',{name:'먼저 둘러보기',exact:true});
  await later.waitFor({state:'visible',timeout:3000}).catch(()=>{});
  if(await later.isVisible()){await later.click();await page.locator('dialog.welcome49[open]').waitFor({state:'hidden',timeout:10000})}
@@ -20,7 +20,7 @@ async function run(engine,device,mobile){
  await p.getByRole('button',{name:'한 줄 기록',exact:true}).click();
  await p.locator('#quickBody').fill(note);
  await p.getByRole('button',{name:'별로 남기기',exact:true}).click();
- await p.waitForFunction(()=>!document.querySelector('#quickBody'));
+ await p.locator('#quickBody').waitFor({state:'hidden',timeout:15000});
  await p.reload({waitUntil:'domcontentloaded'});
  await p.getByRole('button',{name:'기록장',exact:true}).click();
  await p.getByText(/STELLA PWA regression 2027-01-02/).first().waitFor({state:'visible',timeout:10000});
@@ -54,6 +54,10 @@ async function run(engine,device,mobile){
  // Known uppercase share path recovers via custom 404; original data remains on same origin.
  await p.goto(root+'/STELLA/');
  await p.waitForURL(url,{timeout:10000});
+ await p.getByRole('button',{name:'기록장',exact:true}).click();
+ await p.getByText(/STELLA PWA regression 2027-01-02/).first().waitFor({state:'visible',timeout:10000});
+ await p.goto(root+'/Stella/?simulate_stella404=1',{waitUntil:'domcontentloaded'});
+ await p.waitForURL(/\/Stella\/index\.html\?.*__stella_recovery=1/,{timeout:10000});
  await p.getByRole('button',{name:'기록장',exact:true}).click();
  await p.getByText(/STELLA PWA regression 2027-01-02/).first().waitFor({state:'visible',timeout:10000});
  assert.deepEqual(errors,[]);
