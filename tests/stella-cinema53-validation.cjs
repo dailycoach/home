@@ -32,8 +32,11 @@ async function verify(engine,device){
   return {context,page};
  }
  async function login(page){
-  await page.goto(url+'#backup',{waitUntil:'domcontentloaded'});
+  await page.goto(url,{waitUntil:'domcontentloaded'});
+  await page.locator('.portMenu').click({timeout:15000});
+  await page.getByRole('region',{name:'설정'}).getByRole('button',{name:'백업과 복원',exact:true}).click({timeout:15000});
   await page.getByRole('heading',{name:'백업과 복원',exact:true}).waitFor({timeout:15000});
+  if(!await page.getByRole('button',{name:'Google로 로그인',exact:true}).isVisible())await page.locator('.stToggle').click();
   await page.getByRole('button',{name:'Google로 로그인',exact:true}).click({timeout:10000});
   await page.getByRole('button',{name:'기록 비교하기',exact:true}).waitFor({timeout:12000});
  }
@@ -66,6 +69,6 @@ async function verify(engine,device){
   let e2=await open('userB');await login(e2.page);assert.equal(await e2.page.locator('.stBody input[type=password]').count(),0);await complete(e2.page);await recorded(e2.page,legacy);
   console.log('PASS',device,'legacy encrypted creation, wrong-password safety, explicit migration, original intact, second-device restore');
   assert.deepEqual(errors,[]);
- }finally{await browser.close()}
+ }catch(err){for(const c of browser.contexts())for(const p of c.pages()){console.log('DEBUG',p.url(),(await p.locator('body').innerText().catch(()=>'' )).slice(0,2000));}throw err}finally{await browser.close()}
 }
 (async()=>{fs.mkdirSync('cinema53-screens',{recursive:true});await verify(chromium,'Pixel 7');await verify(webkit,'iPhone 13')})().catch(e=>{console.error(e);process.exit(1)});
