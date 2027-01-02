@@ -5,6 +5,13 @@ const url='http://127.0.0.1:8765/Stella/';
 async function verify(engine,device){
  const browser=await engine.launch({headless:true}), files=new Map(), errors=[];
  const getFiles=a=>{if(!files.has(a))files.set(a,[]);return files.get(a)};
+ function processUpload(account,raw,ct){
+  const list=getFiles(account),boundary=ct.split('boundary=')[1],sep=Buffer.from('\r\n--'+boundary);
+  const first=raw.indexOf(Buffer.from('\r\n\r\n'))+4,metaEnd=raw.indexOf(sep,first),meta=JSON.parse(raw.subarray(first,metaEnd).toString());
+  const contentStart=raw.indexOf(Buffer.from('\r\n\r\n'),metaEnd)+4,contentEnd=raw.indexOf(sep,contentStart),data=raw.subarray(contentStart,contentEnd);
+  assert.deepEqual(meta.parents,['appDataFolder']);const item={id:String(list.length+1),name:meta.name,version:'1',size:String(data.length),createdTime:'2027-01-02T12:00:00Z',data};list.push(item);
+  console.log('UPLOAD',device,account,data.subarray(0,8).toString(),data.length);const {data:omit,...o}=item;return o;
+ }
  async function mock(route){
   const req=route.request(),u=new URL(req.url()),account=(req.headers().authorization||'Bearer userA').split(' ').at(-1),list=getFiles(account);
   const headers={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'GET,POST,PUT,OPTIONS'};
@@ -14,17 +21,20 @@ async function verify(engine,device){
   if(u.pathname==='/drive/v3/files')return out({files:list.map(({data,...x})=>x)});
   if(u.pathname.startsWith('/drive/v3/files/')){const z=list.find(x=>x.id===u.pathname.split('/').at(-1));return out(z?.data||{},z?200:404)}
   if(u.pathname==='/upload/drive/v3/files'){
-   const raw=req.postDataBuffer(),ct=req.headers()['content-type'],boundary=ct.split('boundary=')[1],sep=Buffer.from('\r\n--'+boundary);
-   const first=raw.indexOf(Buffer.from('\r\n\r\n'))+4,metaEnd=raw.indexOf(sep,first),meta=JSON.parse(raw.subarray(first,metaEnd).toString());
-   const contentStart=raw.indexOf(Buffer.from('\r\n\r\n'),metaEnd)+4,contentEnd=raw.indexOf(sep,contentStart),data=raw.subarray(contentStart,contentEnd);
-   assert.deepEqual(meta.parents,['appDataFolder']);const item={id:String(list.length+1),name:meta.name,version:'1',size:String(data.length),createdTime:'2027-01-02T12:00:00Z',data};list.push(item);
-   console.log('UPLOAD',device,account,data.subarray(0,8).toString(),data.length);const {data:omit,...o}=item;return out(o)
+   return out(processUpload(account,req.postDataBuffer(),req.headers()['content-type']));
+
   }
   console.log('UNKNOWN',req.method(),u.pathname);return out({},404)
  }
  async function open(account,note){
   const context=await browser.newContext({...devices[device],reducedMotion:'reduce'});
   await context.addInitScript(account=>{window.open=url=>{const nonce=url.split('#')[1],ch=new BroadcastChannel('stella-login-'+nonce);setTimeout(()=>{ch.postMessage({nonce,token:account});ch.close()},50);return null}},account);
+  // WebKit's Playwright route does not expose a Blob-backed request body.
+  // Read the exact multipart Blob before transmission; verify the same bytes in the mock.
+  if(device==='iPhone 13'){
+   await context.exposeBinding('stellaTestUpload',(_,auth,body,ct)=>{assert.equal(auth,'Bearer '+account);return processUpload(account,Buffer.from(body),ct)});
+   await context.addInitScript(()=>{const original=window.fetch;window.fetch=async function(url,init){if(String(url).includes('https://www.googleapis.com/upload/drive/v3/files?')&&init?.body instanceof Blob){const bytes=Array.from(new Uint8Array(await init.body.arrayBuffer()));const result=await window.stellaTestUpload(init.headers.Authorization,bytes,init.headers['Content-Type']);return new Response(JSON.stringify(result),{status:200,headers:{'Content-Type':'application/json'}})}return original.call(this,url,init)}});
+  }
   await context.route('https://www.googleapis.com/**',mock);const page=await context.newPage();page.on('pageerror',e=>errors.push(String(e)));
   await page.goto(url,{waitUntil:'domcontentloaded'});
   if(note){await page.getByRole('button',{name:'첫 번째 별 기록하기',exact:true}).click({timeout:15000});await page.locator('#quickBody').fill(note);await page.getByRole('button',{name:'별로 남기기',exact:true}).click();await page.locator('#quickBody').waitFor({state:'hidden',timeout:10000})}
