@@ -5267,6 +5267,38 @@ const ST53_LINES=[
  ["서로 닮은 별들이 이어집니다.","흩어져 있던 경험 속에서 나만의 별자리가 드러납니다."],
  ["그렇게 당신만의 우주가 만들어집니다.","당신의 일상에는 이미 수많은 별이 있습니다. 이제, 하나씩 발견해 보세요."]
 ];
+// ST53 Milky Way: 982 cached decorative pinpoints + 18 example glyphs. Never records.
+function ST53milky(ctx,w,h){
+ const cx=w*.5,cy=h*.49,rx=Math.min(w*.44,h*.84),ry=Math.min(h*.43,rx*.71),tilt=-.25;
+ let seed=0x53543533;
+ const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ const gaussian=()=>random()+random()+random()+random()-2;
+ const palette=["#e9efff","#c8d7fa","#dfd6ff","#ffedc9","#fdfbf3","#a6bee9"];
+ const cs=Math.cos(tilt),sn=Math.sin(tilt);
+ function project(x,y){return [cx+x*cs-y*sn,cy+x*sn+y*cs]}
+ // Faint elliptical core and tinted arms are drawn once; not a frame-time effect.
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);ctx.scale(1,ry/rx);
+ const mist=ctx.createRadialGradient(0,0,0,0,0,rx);
+ mist.addColorStop(0,"#ffecd02e");mist.addColorStop(.25,"#ecc6a226");mist.addColorStop(.54,"#9ba6e51c");mist.addColorStop(1,"#8395da00");
+ ctx.globalAlpha=1;ctx.fillStyle=mist;ctx.fillRect(-rx,-rx,rx*2,rx*2);ctx.restore();
+ for(let i=0;i<982;i++){
+  const arm=i%3;let r,a,spread;
+  if(i<680){r=.16+.83*Math.sqrt(random());a=arm*2*Math.PI/3+3.25*r+gaussian()*(.23+.21*r);spread=gaussian()*.045}
+  else if(i<850){r=.42*Math.pow(random(),1.7);a=random()*2*Math.PI;spread=gaussian()*.036}
+  else{r=.60+.39*random();a=random()*2*Math.PI;spread=gaussian()*.05}
+  const [x,y]=project(rx*(r*Math.cos(a)+spread),ry*(r*Math.sin(a)+spread));
+  const color=palette[i<680?((i+Math.floor(random()*3))%palette.length):i<850?3+(i%2):i%palette.length];
+  const bright=random(),size=(.23+Math.pow(bright,3.8)*1.22)*(i<850?1:.78);
+  const opacity=(.20+Math.pow(random(),1.5)*.72)*(i<850?1:.56);
+  if(bright>.976&&i<850){
+   const light=ctx.createRadialGradient(x,y,0,x,y,size*4.1);
+   light.addColorStop(0,color+"b8");light.addColorStop(.24,color+"40");light.addColorStop(1,color+"00");
+   ctx.globalAlpha=opacity*.55;ctx.fillStyle=light;ctx.fillRect(x-size*4.1,y-size*4.1,size*8.2,size*8.2);
+  }
+  ctx.globalAlpha=opacity;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+}
 function ST53scene(w,h){
  const span=Math.min(w,h),cx=w*.5,cy=h*.49,R=span*.395,groups=[];
  const tones=["#f2d4a0","#9acfea","#b7a9ec"],nodes=[];
@@ -6735,6 +6767,7 @@ if(intro53){
   const gc=galaxy.getContext("2d");gc.setTransform(f,0,0,f,0,0);gc.globalCompositeOperation="lighter";
   for(const group of t)B4514cloud(gc,group,ST53_DURATION,true,t.length);gc.globalAlpha=.80;gc.drawImage(R,0,0,u,c);gc.globalAlpha=.69;gc.drawImage(N,0,0,u,c);
   for(const dust of T){gc.globalAlpha=.47;gc.fillStyle=dust.color;gc.beginPath();gc.arc(dust.x,dust.y,dust.s,0,Zo);gc.fill()}
+  ST53milky(gc,u,c);
   const sprites=new Map(),main=l,sz=88;
   for(const group of t)for(const [idx,node] of group.nodes.entries()){
    const sprite=document.createElement("canvas");sprite.width=sprite.height=Math.ceil(sz*f);
@@ -6748,7 +6781,7 @@ if(intro53){
   cache53={plate,galaxy,sprites,birth};
  }
  l.drawImage(cache53.plate,0,0,u,c);
- const reveal=ease((secs-7.8)/3.45),camera=intro53.building?1:1.48-.48*ease((secs-.8)/10.9);
+ const reveal=ease((secs-7.65)/3.65),camera=intro53.building?1:1.48-.48*ease((secs-.8)/10.9);
  l.save();l.translate(u*.5,c*.49);l.scale(camera,camera);l.translate(-u*.5,-c*.49);
  if(reveal>0){l.globalAlpha=reveal;l.drawImage(cache53.galaxy,0,0,u,c)}
  for(const group of t){
