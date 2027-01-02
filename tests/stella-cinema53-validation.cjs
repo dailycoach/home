@@ -39,7 +39,7 @@ async function verify(engine,device){
   await page.goto(url,{waitUntil:'domcontentloaded'});
   if(note){await page.getByRole('button',{name:'첫 번째 별 기록하기',exact:true}).click({timeout:15000});await page.locator('#quickBody').fill(note);await page.getByRole('button',{name:'별로 남기기',exact:true}).click();await page.locator('#quickBody').waitFor({state:'hidden',timeout:10000})}
   else await page.getByRole('button',{name:'먼저 둘러보기',exact:true}).click({timeout:15000});
-  return {context,page};
+  assert.equal(await page.locator('#stellaInstallPrompt').count(),0); return {context,page};
  }
  async function login(page){
   await page.goto(url,{waitUntil:'domcontentloaded'});
@@ -49,13 +49,27 @@ async function verify(engine,device){
   if(!await page.getByRole('button',{name:'Google로 로그인',exact:true}).isVisible())await page.locator('.stToggle').click();
   await page.getByRole('button',{name:'Google로 로그인',exact:true}).click({timeout:10000});
   await page.getByRole('button',{name:'기록 비교하기',exact:true}).waitFor({timeout:12000});
+  assert.equal(await page.locator('#stellaInstallPrompt').count(),0);
  }
- async function complete(page){
+ async function complete(page,expectInstall=true){
   await page.getByRole('button',{name:'기록 비교하기',exact:true}).click();
   await page.locator('.stPlan').waitFor({timeout:15000});
   for(const box of await page.locator('.stPlan input[type=checkbox]').all())await box.check();
   await page.getByRole('button',{name:'확인하고 동기화',exact:true}).click();
-  await page.getByText('연결을 종료했습니다.',{exact:false}).waitFor({timeout:20000})
+  await page.getByText('연결을 종료했습니다.',{exact:false}).waitFor({timeout:20000});
+  await page.getByRole('button',{name:'닫기',exact:true}).click();
+  if(expectInstall){
+   await page.locator('#stellaInstallPrompt[open]').waitFor({timeout:10000});
+   await page.screenshot({path:'cinema53-screens/'+device.replace(' ','-')+'-install.png'});
+   if(device==='iPhone 13'){
+    await page.getByRole('button',{name:'설치 방법 보기',exact:true}).click();
+    await page.getByText('Safari에서 STELLA를 열고',{exact:false}).waitFor();
+    await page.getByRole('button',{name:'확인',exact:true}).click();
+   }else await page.getByRole('button',{name:'나중에',exact:true}).click();
+   await page.locator('#stellaInstallPrompt').waitFor({state:'detached'});
+   console.log('PASS',device,'install offer only after completed Drive sync');
+  }else{await page.waitForTimeout(1000);assert.equal(await page.locator('#stellaInstallPrompt').count(),0)}
+
  }
  async function recorded(page,note){
   await page.goto(url,{waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'기록장',exact:true}).click({timeout:15000});await page.getByText(note,{exact:false}).first().waitFor({timeout:10000})
@@ -66,6 +80,10 @@ async function verify(engine,device){
   await login(a.page);assert.equal(await a.page.locator('.stBody input[type=password]').count(),0);await a.page.screenshot({path:'cinema53-screens/'+device.replace(' ','-')+'-account.png'});
   await complete(a.page);assert.equal(getFiles('userA')[0].data.subarray(0,8).toString(),'STELLA02');
   await recorded(a.page,note);
+  await a.page.goto(url,{waitUntil:'domcontentloaded'});await a.page.locator('.portMenu').click();await a.page.getByRole('button',{name:'앱으로 설치',exact:true}).waitFor({timeout:10000});
+  console.log('PASS',device,'install menu persists after reload');
+  assert.equal(await a.page.locator('#stellaInstallPrompt').count(),0);
+  
   let a2=await open('userA');await login(a2.page);assert.equal(await a2.page.locator('.stBody input[type=password]').count(),0);await complete(a2.page);assert.equal(getFiles('userA').length,1);await recorded(a2.page,note);console.log('PASS',device,'account-only backup and second-device restoration');
   let e=await open('userB',legacy);await login(e.page);await e.page.getByText('별도 보관 암호 사용',{exact:true}).click();
   for(const input of await e.page.locator('.stBody input[type=password]').all())await input.fill('local-testing-only-passphrase');
@@ -75,7 +93,7 @@ async function verify(engine,device){
   await e.page.getByText('별도 보관 암호 사용',{exact:true}).click();
   assert.equal(await e.page.locator('.stBody input[type=password]').count(),1);
   await e.page.locator('.stBody input[type=password]').fill('wrong-password');await e.page.getByRole('button',{name:'기록 비교하기',exact:true}).click();await e.page.getByRole('alert').filter({hasText:'암호가 맞지 않거나'}).waitFor({timeout:15000});assert.equal(getFiles('userB').length,1);
-  await e.page.locator('.stBody input[type=password]').fill('local-testing-only-passphrase');await complete(e.page);assert.equal(getFiles('userB').length,2);assert.deepEqual(getFiles('userB')[0].data,old);assert.equal(getFiles('userB')[1].data.subarray(0,8).toString(),'STELLA02');
+  await e.page.locator('.stBody input[type=password]').fill('local-testing-only-passphrase');await complete(e.page,false);assert.equal(getFiles('userB').length,2);assert.deepEqual(getFiles('userB')[0].data,old);assert.equal(getFiles('userB')[1].data.subarray(0,8).toString(),'STELLA02');
   let e2=await open('userB');await login(e2.page);assert.equal(await e2.page.locator('.stBody input[type=password]').count(),0);await complete(e2.page);await recorded(e2.page,legacy);
   console.log('PASS',device,'legacy encrypted creation, wrong-password safety, explicit migration, original intact, second-device restore');
   assert.deepEqual(errors,[]);
