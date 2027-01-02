@@ -1,0 +1,29 @@
+name: STELLA cinema53 mobile validation
+on:
+  push:
+    branches: ["stella-cinema53-validation-20270102"]
+permissions:
+  contents: read
+jobs:
+  mobile-cinema:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Chromium and WebKit
+        run: |
+          npm install --no-save --no-package-lock playwright@1.52.0
+          npx playwright install --with-deps chromium webkit
+      - name: Test first-visit rendering and data regression
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/stella-cinema-server.log 2>&1 &
+          node tests/stella-cinema53-validation.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stella-cinema53-mobile-screens
+          path: cinema53-screens/
+          retention-days: 7
